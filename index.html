@@ -201,12 +201,12 @@ footer{background:var(--bg)}
   <section class="panel gut" id="analytics">
     <div class="row">
       <div class="txt">
-        <p class="kicker">Program Analytics · 2025–2026</p>
+        <p class="kicker">Program Analytics · 2025–2027</p>
         <h2>Classroom Observation Analytics</h2>
-        <p>Designed an 8-indicator rubric and coded 39 consultant observation reports into scores. Comparing the same 14 teachers across semesters, 7 improved, and "clear instructions" was the weakest skill in all three semesters.</p>
+        <p>Designed an 8-indicator rubric and scored 60 observed lessons across three semesters, then checked my coding with a blind re-score (weighted kappa 0.78). Of 20 ETAs observed twice in 2025–26, 13 improved, with the biggest gains in student engagement.</p>
         <button class="btn" type="button" data-open="m-observation">See Case Study</button>
       </div>
-      <div class="media"><img src="assets/dashboard.jpg?v=1026b" alt="Dashboard with a teaching performance matrix and ETA roster" width="1400" height="933"></div>
+      <div class="media"><img src="assets/dashboard.jpg?v=1202" alt="Dashboard with a teaching performance matrix and ETA roster" width="1400" height="933"></div>
     </div>
   </section>
 
@@ -389,33 +389,33 @@ footer{background:var(--bg)}
         <h3>Classroom Observation Analytics</h3>
         <p class="question">Which teaching skills should our training focus on, and are teachers improving between semesters?</p>
         <div class="metrics">
-          <div class="metric"><b>39</b><span>observation reports coded</span></div>
-          <div class="metric"><b>8</b><span>rubric indicators, 3 levels</span></div>
-          <div class="metric"><b>14</b><span>teachers compared across two semesters</span></div>
-          <div class="metric"><b>7 / 6 / 1</b><span>improved / unchanged / declined</span></div>
+          <div class="metric"><b>60</b><span>lessons scored across 3 semesters</span></div>
+          <div class="metric"><b>8</b><span>rubric indicators, 3 levels each</span></div>
+          <div class="metric"><b>0.78</b><span>weighted kappa on a blind re-score</span></div>
+          <div class="metric"><b>13 / 3 / 4</b><span>improved / unchanged / declined, 2025–26</span></div>
         </div>
         <div class="cols">
           <div>
             <span class="label">Method</span>
             <ol>
-              <li>Designed a rubric with two axes, lesson design and student engagement, each built from 4 indicators.</li>
-              <li>Coded consultants' written observation reports into scores, using AI-assisted first-pass coding and reviewing every score by hand.</li>
-              <li>Built a spreadsheet with formulas for semester averages, quadrant counts and a paired comparison of the same teachers.</li>
-              <li>Built an interactive dashboard that places each teacher in a 2×2 performance matrix.</li>
+              <li>Designed a rubric with two axes, lesson design and student engagement, each built from 4 indicators, and wrote a descriptor for every level of every indicator.</li>
+              <li>Scored each observed lesson from 1 to 3 per indicator, using consultants' observation reports as reference.</li>
+              <li>Checked coding reliability: re-scored 10 randomly drawn lessons blind and calculated agreement in Python (pandas, scikit-learn). A pilot check reached only 0.34, so I wrote the level descriptors and re-ran it, reaching 0.78 (substantial agreement).</li>
+              <li>Built an interactive dashboard that places each ETA on a performance matrix and compares semesters.</li>
             </ol>
           </div>
           <div>
             <span class="label">Findings</span>
             <ul>
-              <li><strong>Clear instructions</strong> was the weakest indicator in all three semesters (2.50, 2.43 and 2.00 out of 3).</li>
-              <li>For the 14 teachers observed twice, the average total score rose by 0.86 points out of 24. Three of the six unchanged teachers already had full marks.</li>
-              <li>Student engagement rose more than lesson design (+0.57 vs +0.29 out of 12).</li>
+              <li>Among the 20 ETAs observed in both semesters of 2025–26, the average total rose by 1.4 points out of 24, almost all of it in student engagement (+1.25 out of 12, vs +0.15 for lesson design).</li>
+              <li>Clear instructions rose the most (1.90 → 2.40 out of 3), and student talk time went from 1.75 to 2.20.</li>
+              <li>Assessment was among the two weakest indicators in every semester (1.90, 2.15 and 2.30 out of 3).</li>
             </ul>
-            <p class="note">Small sample, coded from qualitative feedback. I report these as trends, not statistically significant effects.</p>
+            <p class="note">Small sample, scored from qualitative observation records. The kappa check is intra-rater (the same coder scored twice), so I report these as trends, not statistically significant effects.</p>
           </div>
         </div>
         <a class="btn" href="dashboard/" target="_blank" rel="noopener">Open the dashboard ↗</a>
-        <p class="note">The public dashboard uses codes (ETA A, ETA B…) in place of teacher names, and leaves out schools and consultants' comments.</p>
+        <p class="note">The public dashboard uses codes (ETA A, ETA B…) in place of teacher names and leaves out schools.</p>
         <button class="x" type="button">Close</button>
       </article>
     </div>

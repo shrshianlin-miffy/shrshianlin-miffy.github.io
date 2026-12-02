@@ -1,5 +1,8 @@
-<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Classroom Observation Analytics</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap">
 <style>
 /* Layout: score sheet beside a live matrix — the matrix is the summary, the roster is the detail */
 :root{
@@ -7,8 +10,8 @@
   --accent:#C9952E; --green:#2F6B4A;
   --q1:#CFE4D6; --q1ink:#1F5A3A; --q2:#F3E4C0; --q2ink:#7A5208;
   --q3:#E1E6E2; --q3ink:#3E4A44; --q4:#F1D7CC; --q4ink:#8E3A20;
-  --sans:'Times New Roman',Times,'BiauKai','標楷體','DFKai-SB','Kaiti TC','STKaiti',serif;
-  --serif:'Times New Roman',Times,'BiauKai','標楷體','DFKai-SB','Kaiti TC','STKaiti',serif;
+  --sans:'Noto Sans TC',"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --serif:'Noto Serif TC',"Songti TC",Georgia,serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#121A16; --surface:#1A2520; --ink:#E7EDE8; --muted:#A4B3AA; --line:#2E3D35;
@@ -21,6 +24,7 @@
   --q1:#1F3A2B; --q1ink:#9BD5B2; --q2:#3A3020; --q2ink:#E8C77A; --q3:#262E2A; --q3ink:#C2CCC6; --q4:#3B2620; --q4ink:#EDA88E;
   color-scheme:dark}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
 .wrap{max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
@@ -36,7 +40,13 @@ button.primary{background:var(--green);border-color:var(--green);color:var(--sur
 button.danger{color:var(--q4ink);border-color:var(--q4ink)}
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.seg input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
 .status{font-size:13px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+.semtabs{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.semtabs[hidden]{display:none}
+.semtabs button{border:none;border-radius:0;padding:7px 14px;background:transparent}
+.semtabs button+button{border-left:1px solid var(--line)}
+.semtabs button[aria-pressed="true"]{background:var(--green);color:var(--surface);font-weight:700}
+.semtabs button:disabled{color:var(--muted);opacity:.5;cursor:default}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
 @media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
 .panel h2{font-size:16px;margin:0 0 12px;letter-spacing:.02em}
@@ -86,6 +96,118 @@ legend{font-weight:700;padding:0 6px;font-size:14px}
 .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
 .actions .r{display:flex;gap:10px;margin-left:auto}
 .err{color:var(--q4ink);font-size:13px}
+.fb{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.fbcols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:600px){.fbcols{grid-template-columns:1fr}}
+.fb ul{margin:6px 0 0;padding-left:18px}
+.fb li{margin:4px 0;font-size:14px}
+.fbh{font-size:13px;letter-spacing:.02em}
+.hist li{font-size:13px}
+.hist .pill{margin-right:6px}
+.mxhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.mxhead h2{margin:0}
+.vt{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.vt button{border:none;border-radius:0;padding:6px 14px;font-size:13px}
+.vt button+button{border-left:1px solid var(--line)}
+.vt button[aria-pressed="true"]{background:color-mix(in srgb,var(--green) 14%,var(--surface));color:var(--green);font-weight:700}
+.bx{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;background:color-mix(in srgb,var(--bg) 70%,var(--surface));border-radius:12px;padding:14px}
+.bx .yl{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--muted);align-self:center}
+.bx .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.qb{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;min-height:170px;display:flex;flex-direction:column;gap:10px;border-top:4px solid var(--qc)}
+.qb .qh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:13px;font-weight:700;color:var(--qc)}
+.qb .qh span:last-child{color:var(--muted);font-weight:500;white-space:nowrap}
+.qb .lv{font-size:12px;color:var(--muted);margin-top:-6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:3px 10px 3px 3px;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--qc)}
+.chip i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.02em}
+.chip small{color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
+.bx .xl{grid-column:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;text-align:center;font-size:12px;color:var(--muted)}
+.bx .xt{grid-column:2;text-align:center;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--muted)}
+@media (max-width:560px){.bx .grid2,.bx .xl{grid-template-columns:minmax(0,1fr)}.bx .xl{display:none}}
+.map{position:relative;padding:8px 8px 52px 56px}
+.plot{position:relative;height:clamp(420px,62vw,640px);border-left:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+.plot .qa{position:absolute;opacity:.55}
+.plot .gl{position:absolute;background:var(--line)}
+.plot .mid{position:absolute;background:var(--ink);opacity:.8}
+.plot .qn{position:absolute;font-size:clamp(13px,1.6vw,18px);font-weight:700;padding:10px 12px;pointer-events:none}
+.plot .tk{position:absolute;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.dotp{position:absolute;display:flex;flex-direction:column;align-items:center;gap:2px;transform:translate(-50%,-17px);background:none;border:none;padding:0;cursor:pointer;z-index:2}
+.dotp i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700;box-shadow:0 0 0 2px var(--surface)}
+.dotp span{font-size:11px;font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--surface) 80%,transparent);border-radius:4px;padding:0 3px;white-space:nowrap}
+.dotp:hover i,.dotp:focus-visible i{box-shadow:0 0 0 3px var(--accent)}
+.map .yt{position:absolute;left:0;top:45%;writing-mode:vertical-rl;transform:rotate(180deg);font-size:14px;font-weight:700}
+.map .xt{position:absolute;right:8px;bottom:6px;font-size:14px;font-weight:700}
+@media (max-width:560px){.map{padding-left:40px}.dotp i{width:28px;height:28px;font-size:11px}.dotp span{display:none}}
+.pg-head{font-size:14px;color:var(--muted);margin:0 0 14px}
+.pgcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+@media (max-width:860px){.pgcols{grid-template-columns:minmax(0,1fr)}}
+.pgcol{background:color-mix(in srgb,var(--pc) 7%,var(--bg));border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.pgch{display:flex;align-items:center;justify-content:space-between;padding:2px 4px}
+.pgch h3{margin:0;font-size:15px;color:var(--pc)}
+.pgct{min-width:28px;height:28px;border-radius:999px;display:grid;place-items:center;background:var(--pc);color:var(--surface);font-weight:700;font-size:13px;padding:0 8px}
+.pgcard{display:flex;flex-direction:column;gap:9px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;color:var(--ink);font:inherit;width:100%}
+.pgcard:hover{border-color:var(--pc);box-shadow:0 2px 10px color-mix(in srgb,var(--pc) 18%,transparent)}
+.pgtop{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
+.pgtop i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700}
+.pgnm b{display:block;font-size:14px}
+.pgnm small{display:block;font-size:12px;color:var(--muted)}
+.pgpill{font-weight:700;font-size:13px;color:var(--pc);background:color-mix(in srgb,var(--pc) 14%,var(--surface));border-radius:999px;padding:3px 10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pgbar{display:grid;grid-template-columns:84px minmax(0,1fr) 54px;gap:8px;align-items:center;font-size:12px}
+.pgbar .pl{color:var(--muted)}
+.pgbar .tr{position:relative;height:12px;border-radius:999px;background:color-mix(in srgb,var(--line) 60%,transparent);overflow:hidden}
+.pgbar .s1{position:absolute;left:0;top:0;height:12px;background:color-mix(in srgb,var(--ink) 18%,transparent);border-radius:999px}
+.pgbar .s2{position:absolute;left:0;top:3px;height:6px;border-radius:999px}
+.pgbar .pn{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.pgchips{display:flex;flex-wrap:wrap;gap:5px}
+.pgchip{font-size:11px;font-weight:600;border-radius:6px;padding:2px 7px;background:var(--bg);color:var(--muted)}
+.pgchip.up{background:color-mix(in srgb,var(--green) 13%,var(--surface));color:var(--green)}
+.pgchip.dn{background:color-mix(in srgb,var(--q4ink) 12%,var(--surface));color:var(--q4ink)}
+.mrubw{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.mrubw summary{cursor:pointer;font-weight:700;font-size:14px}
+.rb.mrub{min-width:0;width:100%;table-layout:fixed;font-size:12px;margin-top:8px}
+.rb.mrub th,.rb.mrub td{padding:7px 6px}
+.rb.mrub td.ind0{width:22%}
+@media (max-width:600px){.rb.mrub{font-size:11px}}
+.mrub td.on{background:color-mix(in srgb,var(--green) 16%,var(--surface));color:var(--ink);font-weight:600;box-shadow:inset 3px 0 0 var(--green)}
+.mrub td.lvl{color:var(--muted)}
+.rb{border-collapse:collapse;width:100%;min-width:720px;font-size:13.5px}
+.rb th,.rb td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+.rb thead th{font-size:12px;color:var(--muted)}
+.rb thead th:nth-child(2){color:var(--q4ink)}.rb thead th:nth-child(4){color:var(--q1ink)}
+.rb td.ind0{font-weight:700;width:20%}
+.rb tr.grp td{background:var(--bg);font-weight:700;font-size:12px;letter-spacing:.03em;color:var(--muted)}
+.kr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:stretch}
+@media (max-width:720px){.kr{grid-template-columns:minmax(0,1fr)}}
+.krbig{background:color-mix(in srgb,var(--green) 10%,var(--surface));border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.krlab{font-size:13px;color:var(--muted);font-weight:700}
+.krnum{font:700 clamp(48px,7vw,68px)/1 var(--serif);color:var(--green);font-variant-numeric:tabular-nums}
+.krtag{font-weight:700;color:var(--green)}
+.krstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.krstats div{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:2px}
+.krstats b{font-size:26px;font-variant-numeric:tabular-nums;line-height:1.1}
+.krstats span{font-size:12.5px;color:var(--muted)}
+.krrounds{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.krr{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr) auto auto;gap:10px;align-items:center;font-size:13px}
+.krr small{color:var(--muted)}
+.krrl{line-height:1.3}
+.krbar{height:10px;border-radius:999px;background:color-mix(in srgb,var(--line) 70%,transparent);overflow:hidden}
+.krbar span{display:block;height:100%;background:var(--muted);border-radius:999px}
+.krr.on .krbar span{background:var(--green)}
+.krr b{font-variant-numeric:tabular-nums}
+.krh{font-size:15px;margin:20px 0 8px}
+.krsteps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.krp{font-size:14px;margin:0;max-width:80ch}
+.krcode{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.krcode summary{cursor:pointer;font-weight:700;font-size:14px}
+.krcodebar{display:flex;gap:10px;align-items:center;margin:10px 0 6px}
+.krcode pre{margin:0;overflow-x:auto;background:var(--bg);border-radius:8px;padding:12px;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre}
+#form input,#form select,#form textarea{pointer-events:none}
+#form .fields input,#form .fields select,#form textarea{border-color:transparent;background:transparent;padding-left:0;-webkit-appearance:none;appearance:none;color:var(--ink);font-weight:600}
+#form .fields label:has(#f_school),#form .fields label:has(#f_name){display:none}
+#form input[type=date]::-webkit-calendar-picker-indicator{display:none}
+#form .seg label{cursor:default}
+#form textarea{resize:none}
 .chip-label{font:700 12px var(--sans)}
 .tablewrap{overflow-x:auto}
 table.cmp{border-collapse:collapse;width:100%;min-width:520px;font-variant-numeric:tabular-nums}
@@ -107,13 +229,18 @@ table.cmp td.low{color:var(--q4ink);font-weight:700}
   <header>
     <div>
       <h1>Classroom Observation Analytics</h1>
-      <p class="sub">Fulbright Taiwan English Teaching Assistants, New Taipei City. Consultants' written classroom-observation feedback is coded with an 8-indicator, 3-level rubric, plotted on a performance matrix and compared across semesters. Data: Fall 2025 (14), Spring 2026 (14), Fall 2026 (11). View-only public version: teacher names are replaced with codes, and schools and comments are left out.</p>
+      <p class="sub">Fulbright Taiwan English Teaching Assistants, New Taipei City. Each observed lesson is rated with an 8-indicator, 3-level rubric (consultant reports used as reference), plotted on a performance matrix and compared across semesters. Data: 2025–2026 first semester (20) and second semester (20); 2026–2027 first semester (20). Click any ETA to see the observation notes as bullet points.</p>
     </div>
     <div class="controls">
-      <label class="inline" for="term">Semester
-        <select id="term"></select>
+      <label class="inline" for="year">Year
+        <select id="year"></select>
       </label>
-      <input id="anon" type="checkbox" hidden>
+      <div class="semtabs" id="semTabs" role="group" aria-label="Semester">
+        <button type="button" data-sem="1">First semester</button>
+        <button type="button" data-sem="2">Second semester</button>
+        <button type="button" data-sem="both">Whole year</button>
+      </div>
+      <input id="anon" type="checkbox" checked hidden>
       <button id="copyBtn" type="button">Copy table</button>
       <button id="resetBtn" type="button" hidden>Reset data</button>
       <button id="addBtn" class="primary" type="button" hidden>Add observation</button>
@@ -123,10 +250,71 @@ table.cmp td.low{color:var(--q4ink);font-weight:700}
 
   <div class="grid">
     <section class="panel" aria-labelledby="mxTitle">
-      <h2 id="mxTitle">Teaching Performance Matrix</h2>
+      <div class="mxhead"><h2 id="mxTitle">Teaching Performance Matrix</h2><div class="vt" role="group" aria-label="View"><button type="button" data-v="map" aria-pressed="true">Score map</button><button type="button" data-v="box" aria-pressed="false">Box view</button><button type="button" data-v="progress" aria-pressed="false">Progress</button><button type="button" data-v="reliability" aria-pressed="false">Reliability</button></div></div>
       <div class="counts" id="counts"></div>
       <div id="chart"></div>
-      <p class="note">Each axis is the total of 4 indicators (4–12); 8 or above counts as high. Larger dots with a number mean several ETAs share that score. Click a dot or a roster row to see that ETA's scores.</p>
+  <div id="krBox" hidden>
+    <h3 id="krTitle" class="krh" style="margin-top:0">Coding Reliability</h3>
+    <div class="kr">
+      <div class="krbig">
+        <span class="krlab">Linearly weighted Cohen’s kappa</span>
+        <span class="krnum">0.78</span>
+        <span class="krtag">Substantial agreement</span>
+        <span class="note">Landis &amp; Koch (1977): 0.61–0.80 = substantial</span>
+      </div>
+      <div class="krstats">
+        <div><b>80</b><span>paired ratings<br>(10 lessons × 8 indicators)</span></div>
+        <div><b>84%</b><span>exact agreement</span></div>
+        <div><b>0.75</b><span>unweighted kappa</span></div>
+        <div><b>0.81</b><span>quadratic weighted kappa</span></div>
+      </div>
+    </div>
+    <div class="krrounds">
+      <div class="krr"><span class="krrl">Round 1 · pilot<br><small>before written level descriptors</small></span><span class="krbar"><span style="width:34%"></span></span><b>0.34</b><small>fair</small></div>
+      <div class="krr on"><span class="krrl">Round 2 · 2 Dec 2026<br><small>after the rubric descriptors below</small></span><span class="krbar"><span style="width:78%"></span></span><b>0.78</b><small>substantial</small></div>
+    </div>
+    <h3 class="krh">How the check was done</h3>
+    <ol class="krsteps">
+      <li><b>Sample.</b> 10 first-semester (2025–2026) lessons were drawn at random from the observation records, giving 80 ratings (10 lessons × 8 indicators).</li>
+      <li><b>Blind re-scoring.</b> After a gap, each sampled lesson was re-scored from the original observation report, without seeing the earlier scores, using the written rubric descriptors.</li>
+      <li><b>Pairing.</b> Each re-score was paired with the original score for the same lesson and indicator.</li>
+      <li><b>Calculation.</b> Agreement was calculated in Python (pandas, scikit-learn) on Google Colab: exact agreement, Cohen’s kappa, and linear and quadratic weighted kappa.</li>
+      <li><b>Revision.</b> A first pilot check (0.34) showed the coding drifted between rounds, so explicit descriptors were written for every level of every indicator before the second check.</li>
+    </ol>
+    <h3 class="krh">What kappa measures</h3>
+    <p class="krp">κ = (observed agreement − chance agreement) ÷ (1 − chance agreement). It removes the agreement two ratings would reach by chance alone (for example, because most scores are 3). The <i>weighted</i> version treats a one-level difference (2 vs 3) as a partial disagreement and a two-level difference (1 vs 3) as a full disagreement, which suits an ordered 1–3 scale.</p>
+    <details class="krcode"><summary>Python code used in Google Colab</summary>
+      <div class="krcodebar"><button type="button" id="krCopy">Copy code</button><span id="krMsg" class="note"></span></div>
+      <pre id="krPre"># Weighted Cohen&#x27;s kappa for a blind re-scoring check (Google Colab)
+# 1) Upload two CSV files: original_scores.csv and blind_rescoring.csv
+#    Each row = one observed lesson; 8 columns = the 8 rubric indicators (scores 1-3).
+from google.colab import files
+import pandas as pd
+from sklearn.metrics import cohen_kappa_score, confusion_matrix
+
+uploaded = files.upload()                      # choose both CSV files
+orig  = pd.read_csv(&quot;original_scores.csv&quot;)
+blind = pd.read_csv(&quot;blind_rescoring.csv&quot;)
+
+indicators = [&quot;d1_objectives&quot;, &quot;d2_alignment&quot;, &quot;d3_difficulty&quot;, &quot;d4_assessment&quot;,
+              &quot;e1_participation&quot;, &quot;e2_student_talk&quot;, &quot;e3_instructions&quot;, &quot;e4_atmosphere&quot;]
+
+# 2) Match the same lessons and flatten 10 lessons x 8 indicators = 80 paired ratings
+m = orig.merge(blind, on=&quot;record_id&quot;, suffixes=(&quot;_orig&quot;, &quot;_blind&quot;))
+first  = m[[c + &quot;_orig&quot;  for c in indicators]].to_numpy().ravel()
+second = m[[c + &quot;_blind&quot; for c in indicators]].to_numpy().ravel()
+
+# 3) Agreement statistics
+print(&quot;Paired ratings:&quot;, len(first))
+print(&quot;Exact agreement:&quot;, round((first == second).mean(), 3))
+print(&quot;Cohen&#x27;s kappa (unweighted):&quot;, round(cohen_kappa_score(first, second), 3))
+print(&quot;Weighted kappa (linear):&quot;, round(cohen_kappa_score(first, second, weights=&quot;linear&quot;), 3))
+print(&quot;Weighted kappa (quadratic):&quot;, round(cohen_kappa_score(first, second, weights=&quot;quadratic&quot;), 3))
+print(confusion_matrix(first, second, labels=[1, 2, 3]))</pre>
+    </details>
+    <p class="note">This is an intra-rater check: the same coder rated the same reports twice. The sample is small, so the value describes consistency of this coding scheme, not a population estimate.</p>
+  </div>
+      <p class="note" id="mxNote">Each axis is the total of 4 indicators (4–12); 8 or above counts as high. Each circle is one ETA, placed by Lesson Design (across) and Student Engagement (up); ETAs with identical scores sit side by side around the same point. 8 or above counts as high. Click a circle to see the observation notes.</p>
     </section>
     <section class="panel" aria-labelledby="rsTitle">
       <h2 id="rsTitle">ETA Roster</h2>
@@ -142,28 +330,31 @@ table.cmp td.low{color:var(--q4ink);font-weight:700}
     <p class="note">Indicator averages are on a 1–3 scale. "Same ETAs" compares only ETAs observed in both semesters. The sample is small and scores are coded from qualitative feedback, so differences should be read as trends, not statistically significant results.</p>
   </section>
 
+
+
   <section class="panel" aria-labelledby="rbTitle">
     <h2 id="rbTitle">Scoring Rubric</h2>
-    <div class="rubric">
-      <div>
-        <b>X-axis | Lesson Design</b>
-        <ol id="rubricD"></ol>
-      </div>
-      <div>
-        <b>Y-axis | Student Engagement</b>
-        <ol id="rubricE"></ol>
-      </div>
-    </div>
-    <p class="note">Each indicator: 1 = not met, 2 = partly met, 3 = met. Indicators map to the consultant observation form's dimensions: planning and implementing instruction, learning environment, language use, and assessment.</p>
+    <p class="note" style="margin-top:0">Each indicator is scored 1–3 using the descriptors below. When a report gives no evidence for an indicator, it is scored 2. Each axis is the sum of its four indicators (4–12); 8 or above counts as high.</p>
+    <div class="tablewrap"><table class="rb" id="rbTable"></table></div>
+    <p class="note">Indicators map to the consultant observation form’s dimensions: planning and implementing instruction, learning environment, language use, and assessment.</p>
   </section>
 </div>
 
 <div class="overlay" id="overlay" hidden>
   <form class="sheet" id="form" novalidate>
     <h3 id="formTitle">Add observation</h3>
+    <div id="fbBox" class="fb" hidden>
+      <b class="fbh">Observation notes</b>
+      <div class="fbcols">
+        <div><b class="fbh up">Strengths</b><ul id="fbS"></ul></div>
+        <div><b class="fbh down">Suggestions</b><ul id="fbG"></ul></div>
+      </div>
+      <div id="histBox" hidden><b class="fbh">Other observations of this ETA</b><ul id="hist" class="hist"></ul></div>
+    </div>
     <div class="fields">
       <label for="f_name">ETA name<input id="f_name" required></label>
-      <label for="f_term">Semester<input id="f_term" list="termList" placeholder="e.g. Spring 2027" required></label>
+      <label for="f_year">Academic year<input id="f_year" list="termList" placeholder="e.g. 2026–2027" required></label>
+      <label for="f_sem">Semester<select id="f_sem"><option value="1">First semester</option><option value="2">Second semester</option></select></label>
       <label for="f_school">School<input id="f_school"></label>
       <label for="f_grade">Grade<input id="f_grade"></label>
       <label for="f_date">Observation date<input id="f_date" type="date"></label>
@@ -171,6 +362,7 @@ table.cmp td.low{color:var(--q4ink);font-weight:700}
     <datalist id="termList"></datalist>
     <fieldset id="fsD"><legend>Lesson Design</legend></fieldset>
     <fieldset id="fsE"><legend>Student Engagement</legend></fieldset>
+    <details class="mrubw" open><summary>Scoring rubric for this ETA <span class="note">(highlighted = current score)</span></summary><div class="tablewrap"><table class="rb mrub" id="mRub"></table></div></details>
     <p class="total" id="liveTotal"></p>
     <div id="aiBox" class="panel" hidden style="padding:12px 14px">
       <b style="font-size:13px">Suggested score rationale from consultant feedback (review before saving)</b>
@@ -182,8 +374,8 @@ table.cmp td.low{color:var(--q4ink);font-weight:700}
       <button type="button" class="danger" id="delBtn" hidden>Delete</button>
       <span id="delConfirm" hidden><span class="err">Delete this record?</span> <button type="button" class="danger" id="delYes">Delete</button> <button type="button" id="delNo">Cancel</button></span>
       <div class="r">
-        <button type="button" id="cancelBtn">Cancel</button>
-        <button type="submit" class="primary" id="saveBtn">Save</button>
+        <button type="button" id="cancelBtn">Close</button>
+        <button type="submit" class="primary" id="saveBtn" hidden>Save</button>
       </div>
     </div>
   </form>
@@ -195,44 +387,72 @@ const D=[['d1','Clear, specific objectives (SWBAT)'],['d2','Activities aligned w
 const E=[['e1','Every student gets to participate'],['e2','Enough student talk and output time'],['e3','Clear instructions students understand'],['e4','Friendly, supportive atmosphere']];
 const Q={1:['① Model teaching','q1'],2:['② Engaging, design needs work','q2'],3:['③ Strong design, low engagement','q3'],4:['④ Needs focused support','q4']};
 const LEVEL=['Not met','Partly','Met'];
-const SEED=[{"name": "ETA E", "term": "Fall 2026", "school": "", "grade": "Grade 6", "date": "2026-10-08", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 2, "e1": 3, "e2": 3, "e3": 2, "e4": 3}, "note": "", "updatedAt": "2026-10-22T00:40:00Z", "id": "Fall-2026-E"}, {"name": "ETA F", "term": "Fall 2026", "school": "", "grade": "Grade 3–4", "date": "2026-10-21", "scores": {"d1": 2, "d2": 2, "d3": 1, "d4": 1, "e1": 1, "e2": 1, "e3": 2, "e4": 2}, "note": "", "updatedAt": "2026-10-22T00:40:00Z", "id": "Fall-2026-F"}, {"name": "ETA G", "term": "Fall 2026", "school": "", "grade": "Grade 5", "date": "2026-10-16", "scores": {"d1": 3, "d2": 3, "d3": 2, "d4": 2, "e1": 2, "e2": 1, "e3": 2, "e4": 2}, "note": "", "updatedAt": "2026-10-22T00:40:00Z", "id": "Fall-2026-G"}, {"name": "ETA H", "term": "Fall 2026", "school": "", "grade": "Grade 2", "date": "2026-09-30", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 3, "e1": 3, "e2": 3, "e3": 3, "e4": 2}, "note": "", "updatedAt": "2026-10-22T00:40:00Z", "id": "Fall-2026-H"}, {"name": "ETA I", "term": "Fall 2026", "school": "", "grade": "Grade 4", "date": "2026-09-30", "scores": {"d1": 2, "d2": 2, "d3": 2, "d4": 1, "e1": 3, "e2": 2, "e3": 2, "e4": 3}, "note": "", "updatedAt": "2026-10-22T00:40:00Z", "id": "Fall-2026-I"}, {"name": "ETA L", "term": "Fall 2026", "school": "", "grade": "Grade 6", "date": "2026-10-05", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 3, "e1": 2, "e2": 3, "e3": 2, "e4": 3}, "note": "", "updatedAt": "2026-10-22T00:40:00Z", "id": "Fall-2026-L"}, {"name": "ETA M", "term": "Fall 2026", "school": "", "grade": "Grade 1", "date": "2026-10-06", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 3, "e1": 3, "e2": 3, "e3": 3, "e4": 3}, "note": "", "updatedAt": "2026-10-22T00:40:00Z", "id": "Fall-2026-M"}, {"name": "ETA O", "term": "Fall 2026", "school": "", "grade": "Grade 5–6", "date": "2026-10-07", "scores": {"d1": 2, "d2": 1, "d3": 2, "d4": 2, "e1": 2, "e2": 2, "e3": 1, "e4": 2}, "note": "", "updatedAt": "2026-10-22T00:40:00Z", "id": "Fall-2026-O"}, {"name": "ETA R", "term": "Fall 2026", "school": "", "grade": "Grade 7", "date": "2026-10-02", "scores": {"d1": 3, "d2": 3, "d3": 2, "d4": 2, "e1": 1, "e2": 2, "e3": 2, "e4": 2}, "note": "", "updatedAt": "2026-10-22T00:40:00Z", "id": "Fall-2026-R"}, {"name": "ETA T", "term": "Fall 2026", "school": "", "grade": "Grade 5–6", "date": "2026-10-06", "scores": {"d1": 3, "d2": 2, "d3": 2, "d4": 3, "e1": 2, "e2": 2, "e3": 2, "e4": 3}, "note": "", "updatedAt": "2026-10-22T00:40:00Z", "id": "Fall-2026-T"}, {"name": "ETA W", "term": "Fall 2026", "school": "", "grade": "Grade 5", "date": "2026-10-15", "scores": {"d1": 2, "d2": 1, "d3": 2, "d4": 2, "e1": 2, "e2": 1, "e3": 1, "e4": 2}, "note": "", "updatedAt": "2026-10-22T00:40:00Z", "id": "Fall-2026-W"}, {"name": "ETA S", "term": "Fall 2025", "school": "", "grade": "Grade 5–6", "date": "2025-10-03", "scores": {"d1": 2, "d2": 2, "d3": 2, "d4": 2, "e1": 1, "e2": 1, "e3": 2, "e4": 2}, "note": "", "updatedAt": "2026-10-25T13:00:00Z", "id": "Fall-2025-S"}, {"name": "ETA V", "term": "Fall 2025", "school": "", "grade": "Grade 2", "date": "2025-10-08", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 3, "e1": 2, "e2": 2, "e3": 3, "e4": 3}, "note": "", "updatedAt": "2026-10-25T13:00:00Z", "id": "Fall-2025-V"}, {"name": "ETA D", "term": "Fall 2025", "school": "", "grade": "Grade 5–6", "date": "2025-10-09", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 2, "e1": 2, "e2": 2, "e3": 3, "e4": 3}, "note": "", "updatedAt": "2026-10-25T13:00:00Z", "id": "Fall-2025-D"}, {"name": "ETA A", "term": "Fall 2025", "school": "", "grade": "Grade 5", "date": "2025-10-14", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 2, "e1": 3, "e2": 3, "e3": 3, "e4": 3}, "note": "", "updatedAt": "2026-10-25T13:00:00Z", "id": "Fall-2025-A"}, {"name": "ETA E", "term": "Fall 2025", "school": "", "grade": "Grade 5–6", "date": "2025-10-18", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 3, "e1": 3, "e2": 3, "e3": 3, "e4": 3}, "note": "", "updatedAt": "2026-10-25T13:00:00Z", "id": "Fall-2025-E"}, {"name": "ETA I", "term": "Fall 2025", "school": "", "grade": "Grade 1", "date": "2025-10-21", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 3, "e1": 3, "e2": 3, "e3": 3, "e4": 3}, "note": "", "updatedAt": "2026-10-25T13:00:00Z", "id": "Fall-2025-I"}, {"name": "ETA Q", "term": "Fall 2025", "school": "", "grade": "Grade 3–4", "date": "2025-10-27", "scores": {"d1": 3, "d2": 3, "d3": 2, "d4": 2, "e1": 3, "e2": 3, "e3": 2, "e4": 2}, "note": "", "updatedAt": "2026-10-25T13:00:00Z", "id": "Fall-2025-Q"}, {"name": "ETA U", "term": "Fall 2025", "school": "", "grade": "Grade 2", "date": "2025-10-28", "scores": {"d1": 2, "d2": 3, "d3": 3, "d4": 3, "e1": 3, "e2": 2, "e3": 3, "e4": 3}, "note": "", "updatedAt": "2026-10-25T13:00:00Z", "id": "Fall-2025-U"}, {"name": "ETA K", "term": "Fall 2025", "school": "", "grade": "Grade 3", "date": "2025-10-30", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 3, "e1": 3, "e2": 3, "e3": 2, "e4": 3}, "note": "", "updatedAt": "2026-10-25T13:00:00Z", "id": "Fall-2025-K"}, {"name": "ETA P", "term": "Fall 2025", "school": "", "grade": "Grade 2", "date": "2025-10-31", "scores": {"d1": 2, "d2": 3, "d3": 3, "d4": 2, "e1": 2, "e2": 2, "e3": 2, "e4": 1}, "note": "", "updatedAt": "2026-10-25T13:00:00Z", "id": "Fall-2025-P"}, {"name": "ETA N", "term": "Fall 2025", "school": "", "grade": "Grade 4", "date": "2025-11-06", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 3, "e1": 3, "e2": 3, "e3": 2, "e4": 3}, "note": "", "updatedAt": "2026-10-25T13:00:00Z", "id": "Fall-2025-N"}, {"name": "ETA J", "term": "Fall 2025", "school": "", "grade": "Grade 3", "date": "2025-11-10", "scores": {"d1": 3, "d2": 2, "d3": 3, "d4": 2, "e1": 2, "e2": 2, "e3": 2, "e4": 3}, "note": "", "updatedAt": "2026-10-25T13:00:00Z", "id": "Fall-2025-J"}, {"name": "ETA B", "term": "Fall 2025", "school": "", "grade": "Grade 4", "date": "2025-11-14", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 3, "e1": 3, "e2": 3, "e3": 2, "e4": 3}, "note": "", "updatedAt": "2026-10-25T13:00:00Z", "id": "Fall-2025-B"}, {"name": "ETA C", "term": "Fall 2025", "school": "", "grade": "Grade 4", "date": "2025-11-18", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 3, "e1": 3, "e2": 3, "e3": 3, "e4": 3}, "note": "", "updatedAt": "2026-10-25T13:00:00Z", "id": "Fall-2025-C"}, {"name": "ETA V", "term": "Spring 2026", "school": "", "grade": "Grade 5", "date": "2026-03-17", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 3, "e1": 2, "e2": 3, "e3": 1, "e4": 3}, "note": "", "updatedAt": "2026-10-25T13:00:00Z", "id": "Spring-2026-V"}, {"name": "ETA P", "term": "Spring 2026", "school": "", "grade": "Grade 6", "date": "2026-03-24", "scores": {"d1": 3, "d2": 3, "d3": 2, "d4": 3, "e1": 2, "e2": 2, "e3": 2, "e4": 2}, "note": "", "updatedAt": "2026-10-25T13:00:00Z", "id": "Spring-2026-P"}, {"name": "ETA B", "term": "Spring 2026", "school": "", "grade": "Grade 3", "date": "2026-03-30", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 3, "e1": 3, "e2": 3, "e3": 3, "e4": 3}, "note": "", "updatedAt": "2026-10-25T13:00:00Z", "id": "Spring-2026-B"}, {"name": "ETA D", "term": "Spring 2026", "school": "", "grade": "Grade 1–2", "date": "2026-04-07", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 3, "e1": 3, "e2": 3, "e3": 3, "e4": 3}, "note": "", "updatedAt": "2026-10-25T13:00:00Z", "id": "Spring-2026-D"}, {"name": "ETA S", "term": "Spring 2026", "school": "", "grade": "Lower grades", "date": "2026-04-08", "scores": {"d1": 2, "d2": 2, "d3": 1, "d4": 2, "e1": 2, "e2": 1, "e3": 1, "e4": 3}, "note": "", "updatedAt": "2026-10-25T13:00:00Z", "id": "Spring-2026-S"}, {"name": "ETA A", "term": "Spring 2026", "school": "", "grade": "Grade 5", "date": "2026-04-09", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 3, "e1": 3, "e2": 3, "e3": 2, "e4": 3}, "note": "", "updatedAt": "2026-10-25T13:00:00Z", "id": "Spring-2026-A"}, {"name": "ETA E", "term": "Spring 2026", "school": "", "grade": "Grade 3", "date": "2026-04-10", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 3, "e1": 3, "e2": 3, "e3": 3, "e4": 3}, "note": "", "updatedAt": "2026-10-25T13:00:00Z", "id": "Spring-2026-E"}, {"name": "ETA C", "term": "Spring 2026", "school": "", "grade": "Grade 5", "date": "2026-04-13", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 3, "e1": 3, "e2": 3, "e3": 3, "e4": 3}, "note": "", "updatedAt": "2026-10-25T13:00:00Z", "id": "Spring-2026-C"}, {"name": "ETA Q", "term": "Spring 2026", "school": "", "grade": "Grade 5–6", "date": "2026-04-20", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 3, "e1": 3, "e2": 3, "e3": 2, "e4": 3}, "note": "", "updatedAt": "2026-10-25T13:00:00Z", "id": "Spring-2026-Q"}, {"name": "ETA K", "term": "Spring 2026", "school": "", "grade": "", "date": "2026-04-21", "scores": {"d1": 3, "d2": 3, "d3": 2, "d4": 3, "e1": 3, "e2": 3, "e3": 3, "e4": 3}, "note": "", "updatedAt": "2026-10-25T13:00:00Z", "id": "Spring-2026-K"}, {"name": "ETA J", "term": "Spring 2026", "school": "", "grade": "Grade 2", "date": "2026-04-22", "scores": {"d1": 3, "d2": 2, "d3": 3, "d4": 2, "e1": 3, "e2": 2, "e3": 2, "e4": 3}, "note": "", "updatedAt": "2026-10-25T13:00:00Z", "id": "Spring-2026-J"}, {"name": "ETA N", "term": "Spring 2026", "school": "", "grade": "Grade 2", "date": "2026-04-24", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 3, "e1": 3, "e2": 3, "e3": 3, "e4": 3}, "note": "", "updatedAt": "2026-10-25T13:00:00Z", "id": "Spring-2026-N"}, {"name": "ETA I", "term": "Spring 2026", "school": "", "grade": "Grade 3", "date": "2026-05-08", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 3, "e1": 3, "e2": 3, "e3": 3, "e4": 3}, "note": "", "updatedAt": "2026-10-25T13:00:00Z", "id": "Spring-2026-I"}, {"name": "ETA U", "term": "Spring 2026", "school": "", "grade": "Grade 2", "date": "2026-04-30", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 3, "e1": 3, "e2": 3, "e3": 3, "e4": 3}, "note": "", "updatedAt": "2026-10-25T13:00:00Z", "id": "Spring-2026-U"}];
-const KEY='ntp-obs-public-v1';const AKEY='ntp-obs-anon';
+const SEED=[{"name": "ETA AC", "term": "Fall 2025", "school": "", "grade": "Grade 5–6", "date": "2025-10-03", "scores": {"d1": 2, "d2": 2, "d3": 2, "d4": 1, "e1": 1, "e2": 1, "e3": 2, "e4": 2}, "note": "Practice intended but little interaction; heavy reliance on Mandarin; few checks for understanding.", "fb": {"s": ["Clear intention to get students practicing; the ETA monitored comprehension closely", "Core chore vocabulary explained clearly with images", "Role-play used as an end-of-class comprehension check"], "g": ["Activities were not very dynamic or interactive", "ETA–LET coordination problems reduced efficiency", "Heavy translation; students relied on Mandarin and had little think time", "Few checks for understanding during the lesson", "Chores homework may disadvantage some students; tie it to school routines instead"]}, "updatedAt": "2026-12-01T04:30:00Z", "id": "2025F-ac"}, {"name": "ETA AG", "term": "Fall 2025", "school": "", "grade": "Grade 2", "date": "2025-10-08", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 2, "e1": 2, "e2": 2, "e3": 2, "e4": 3}, "note": "Strong co-teaching and lesson goals met; involve the whole class in games and add structured speaking.", "fb": {"s": ["Strong co-teaching: both teachers active, taking turns leading", "Positive, supportive room; students eager to take part", "Lesson met its goals"], "g": ["Involve all teams during games (write or say words between rounds)", "Add structured speaking practice: whole class → groups → pairs → individuals", "Repeat attention-getters until the room is fully quiet"]}, "updatedAt": "2026-12-01T04:30:00Z", "id": "2025F-ag"}, {"name": "ETA G", "term": "Fall 2025", "school": "", "grade": "Grade 5–6", "date": "2025-10-09", "scores": {"d1": 3, "d2": 2, "d3": 3, "d4": 1, "e1": 1, "e2": 1, "e3": 1, "e4": 3}, "note": "Excellent teamwork; ran out of time to use vocabulary in context.", "fb": {"s": ["Excellent teamwork; the bilingual lesson plan was co-planned", "Cultural element (transport in other countries) was highly engaging"], "g": ["Ran out of time to use vocabulary in context (bingo skipped)", "A few students declined to speak; try equity sticks", "Add video for the transportation vocabulary", "Instructions need to be clearer so every student can follow", "Make sure every student gets a chance to participate", "Add a clear check of what students learned"]}, "updatedAt": "2026-12-01T07:30:00Z", "id": "2025F-g"}, {"name": "ETA C", "term": "Fall 2025", "school": "", "grade": "Grade 5", "date": "2025-10-14", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 1, "e1": 1, "e2": 2, "e3": 3, "e4": 3}, "note": "Aligned, motivating lesson with strong routines; assessment by teacher observation only.", "fb": {"s": ["All activities aligned with the objective", "Strong classroom routines", "Strategic translanguaging, gestures and an encouraging tone"], "g": ["Assessment was teacher observation only", "Give the non-leading teacher a more active role", "Consider creating shareable digital resources for the school", "Make sure every student participates, not only the most eager", "Give students more chances to produce the target language themselves"]}, "updatedAt": "2026-12-01T07:30:00Z", "id": "2025F-c"}, {"name": "ETA K", "term": "Fall 2025", "school": "", "grade": "Grade 5–6", "date": "2025-10-18", "scores": {"d1": 2, "d2": 3, "d3": 2, "d4": 2, "e1": 3, "e2": 1, "e3": 3, "e4": 3}, "note": "Creative Halloween cookie-decorating lesson; students spent about 30 minutes speaking mostly Chinese while decorating.", "fb": {"s": ["A creative Halloween-themed lesson featuring cookie decorating", "Students showed confidence and willingness to approach and interact with the teacher"], "g": ["Students spent about 30 minutes speaking mostly in Chinese while decorating cookies", "Use simple English phrases and sentence structures to guide each step of the cookie-making process, encouraging more English communication and participation"]}, "updatedAt": "2026-12-01T04:30:00Z", "id": "2025F-k"}, {"name": "ETA Q", "term": "Fall 2025", "school": "", "grade": "Grade 1", "date": "2025-10-21", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 3, "e1": 3, "e2": 3, "e3": 2, "e4": 3}, "note": "True team teaching; every student used the target words to describe their own work.", "fb": {"s": ["True team teaching with both teachers fully involved", "Clear sequence ending with every student describing their own monster", "High-energy, inclusive environment with lots of gestures"], "g": ["Use standard gestures for hand-raising vs. choral answers", "Encourage students to repeat the English after answering in Chinese", "The ETA can grade language more simply, as the LET does"]}, "updatedAt": "2026-12-01T04:30:00Z", "id": "2025F-q"}, {"name": "ETA AA", "term": "Fall 2025", "school": "", "grade": "Grade 3–4", "date": "2025-10-27", "scores": {"d1": 3, "d2": 3, "d3": 2, "d4": 1, "e1": 3, "e2": 3, "e3": 1, "e4": 1}, "note": "Engaging TPR lesson on greetings; mostly speaking, with few early checks and little praise.", "fb": {"s": ["TPR and visuals made the greetings memorable; students reasoned about when to use each", "Good teamwork; the LET adapted quickly when the online game failed"], "g": ["Mostly speaking; add reading, writing and listening", "Model directions with visual cues and check understanding early", "Give more verbal praise during activities", "Build a warmer, more encouraging atmosphere", "Add a clear check of what students learned"]}, "updatedAt": "2026-12-01T07:30:00Z", "id": "2025F-aa"}, {"name": "ETA AF", "term": "Fall 2025", "school": "", "grade": "Grade 2", "date": "2025-10-28", "scores": {"d1": 2, "d2": 3, "d3": 1, "d4": 1, "e1": 3, "e2": 1, "e3": 2, "e4": 3}, "note": "Vocabulary taught through a fast song students could barely follow; little independent output and no real check of recall.", "fb": {"s": ["Students drew and presented with the target sentence pattern", "Positive environment where students felt confident to participate", "Teachers gave individual support to a slower learner"], "g": ["vocabulary taught through a fast song that students could barely follow", "little student talk and no real check of whether students could recall and say the words independently", "Break words into syllables with rhythmic beats (e.g., Chrome Music Lab)", "Have students record their own pronunciation on iPads to check independent recall", "Objective 3 (“express thoughts”) was vague"]}, "updatedAt": "2026-12-01T04:30:00Z", "id": "2025F-af"}, {"name": "ETA X", "term": "Fall 2025", "school": "", "grade": "Grade 3", "date": "2025-10-30", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 3, "e1": 3, "e2": 3, "e3": 2, "e4": 3}, "note": "Smooth, well-aligned chapter-review lesson with strong co-teaching; model the game more clearly.", "fb": {"s": ["All activities aligned with the objectives; smartboard and emojis kept students connected, even with some math built in", "Strong co-teaching with well-prepared transitions; both teachers shared class management", "Very positive environment; students asked questions and participated without hesitation", "Card-grouping game assessed both understanding and oral output"], "g": ["Demonstrate the “How are you?” game in front of the class so students understand how it works", "Two students with special needs were in class but the teachers had not been told; improve communication with the school", "Some Chinese used in parts of the lesson (the team explained its translation system)"]}, "updatedAt": "2026-12-01T04:30:00Z", "id": "2025F-x"}, {"name": "ETA S", "term": "Fall 2025", "school": "", "grade": "Grade 2", "date": "2025-10-31", "scores": {"d1": 2, "d2": 3, "d3": 3, "d4": 2, "e1": 2, "e2": 2, "e3": 2, "e4": 1}, "note": "Level-appropriate lesson, but co-teaching largely absent and the room felt tense.", "fb": {"s": ["Activities well matched to 2nd graders; full use of the smartboard", "The ETA used gestures to avoid translation and tried to be supportive"], "g": ["Co-teaching largely absent; the LET managed by yelling, creating a tense room", "No greeting at the start of class", "Letter-writing game was too competitive; make it more inclusive", "Model how sounds are made with the mouth"]}, "updatedAt": "2026-12-01T04:30:00Z", "id": "2025F-s"}, {"name": "ETA U", "term": "Fall 2025", "school": "", "grade": "Grade 4", "date": "2025-11-06", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 2, "e1": 2, "e2": 2, "e3": 2, "e4": 3}, "note": "Higher-order story task using all four skills; many directions given in Mandarin.", "fb": {"s": ["Higher-order task (rewriting a familiar story); all four skills practiced", "Effective classroom management and strategic grouping"], "g": ["Many directions in Chinese; try English first", "The ETA was mostly an assistant; give him activities to lead", "student talk and output time needs to increase", "Involve more students in each activity", "Make the assessment of each student more systematic"]}, "updatedAt": "2026-12-01T07:30:00Z", "id": "2025F-u"}, {"name": "ETA R", "term": "Fall 2025", "school": "", "grade": "Grade 3", "date": "2025-11-10", "scores": {"d1": 3, "d2": 2, "d3": 3, "d4": 1, "e1": 1, "e2": 1, "e3": 2, "e4": 3}, "note": "Supportive room, but little pattern practice and mostly choral answers.", "fb": {"s": ["Supportive environment with ongoing communication between teachers"], "g": ["Little practice of the target sentence pattern", "Mostly whole-class choral answers, so some students never spoke", "Directions told rather than modeled", "Use attention-getters, strategic grouping and seating", "Add quick individual or small-group checks"]}, "updatedAt": "2026-12-01T07:30:00Z", "id": "2025F-r"}, {"name": "ETA A", "term": "Fall 2025", "school": "", "grade": "Grade 4", "date": "2025-11-14", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 2, "e1": 2, "e2": 2, "e3": 2, "e4": 3}, "note": "Smooth, well-aligned lesson with strong co-teaching; Mandarin used quite often.", "fb": {"s": ["Activities aligned, with extension tasks for stronger students", "Very effective co-teaching and shared class management", "Students comfortable and asked questions freely"], "g": ["Too much Chinese; set a clear “English first” boundary in class", "Practice “this is” vs. “is this” more clearly", "Little cultural exchange", "Give every student individual speaking practice"]}, "updatedAt": "2026-12-01T07:30:00Z", "id": "2025F-a"}, {"name": "ETA B", "term": "Fall 2025", "school": "", "grade": "Grade 4", "date": "2025-11-18", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 3, "e1": 3, "e2": 2, "e3": 1, "e4": 3}, "note": "Activities need more examples so students understand what they are expected to do; instructions could be clearer.", "fb": {"s": ["Met its objectives; seamless use of several co-teaching models", "Stations meant every student was assessed", "Comfortable learning environment"], "g": ["Give more examples so students understand what each activity expects; make instructions clearer", "Model with a short teacher role-play before student practice", "Add writing to the stations and space groups farther apart", "Add whiteboard writing during review"]}, "updatedAt": "2026-12-01T04:30:00Z", "id": "2025F-b"}, {"name": "ETA AE", "term": "Fall 2025", "school": "", "grade": "Grade 7", "date": "2025-10-07", "scores": {"d1": 3, "d2": 2, "d3": 3, "d4": 2, "e1": 2, "e2": 1, "e3": 1, "e4": 3}, "note": "Clear teacher-led to independent progression; instructions could be simpler and assessment more varied.", "fb": {"s": ["Lesson moved from teacher-led practice toward student work", "Good materials (individual whiteboards, visuals); everyone in each group took a turn to write", "Students comfortable; the LET circulated and supported well"], "g": ["Grade instruction language: fewer, simpler words and longer pauses", "Use one consistent attention-getter and a firm teacher voice", "Plan logistics ahead and share the plan with the LET; repeat new vocabulary more", "Assessment was teacher observation only", "Align each activity more closely with the objective", "Students need much more individual speaking time", "Instructions need to be clearer for students to follow"]}, "updatedAt": "2026-12-01T07:30:00Z", "id": "2025F-ae"}, {"name": "ETA O", "term": "Fall 2025", "school": "", "grade": "Grade 6", "date": "2025-10-23", "scores": {"d1": 2, "d2": 1, "d3": 2, "d4": 2, "e1": 1, "e2": 1, "e3": 1, "e4": 3}, "note": "Students focused on the game and its points rather than speaking English; class time also went to grammar outside the objective.", "fb": {"s": ["Engaging images in the slides; teachers clearly in sync", "Points-based game raised motivation and gave groups a sense of achievement"], "g": ["Students focused on playing the game and winning points, and forgot to practise speaking English", "Feedback focused on grammar unrelated to the objective (articles, adverbs)", "Phonics example words taught as vocabulary; lesson stays at the “remembering” level — plan end-of-unit projects", "Teachers gave different instructions about using textbooks", "Uneven engagement within groups; assign roles and differentiate prompts", "The game ran about 30 minutes and engagement dropped"]}, "updatedAt": "2026-12-01T04:30:00Z", "id": "2025F-o"}, {"name": "ETA L", "term": "Fall 2025", "school": "", "grade": "Grade 6", "date": "2025-10-17", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 3, "e1": 2, "e2": 1, "e3": 2, "e4": 3}, "note": "Well-structured, project-based lesson; little student talk time and word-for-word translation.", "fb": {"s": ["Project-focused curriculum with a clear flow", "The worksheet was a strong assessment"], "g": ["Add speaking and movement (e.g., Find Someone Who) to raise student talk time", "Model sentence patterns and letter writing together with the LET", "Split writing into timed parts with peer review", "The LET should not translate word for word; co-plan so both teachers lead"]}, "updatedAt": "2026-12-01T04:30:00Z", "id": "2025F-l"}, {"name": "ETA Y", "term": "Fall 2025", "school": "", "grade": "Grade 2", "date": "2025-11-17", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 2, "e1": 3, "e2": 3, "e3": 3, "e4": 3}, "note": "Outstanding routines and engaging activities; no clear end-of-class assessment.", "fb": {"s": ["One of the best warm-up routines the advisor had seen", "Mystery Bag ask-and-answer activity was highly engaging", "Excellent co-teaching; a safe, fun environment"], "g": ["Add a clear end-of-class assessment (oral or exit ticket)", "Use the colorful classroom (scavenger hunt, I Spy)", "Run “Ask Your Classmate” in two rounds with different partners"]}, "updatedAt": "2026-12-01T04:30:00Z", "id": "2025F-y"}, {"name": "ETA AH", "term": "Fall 2025", "school": "", "grade": "Grade 6", "date": "2025-11-07", "scores": {"d1": 2, "d2": 2, "d3": 2, "d4": 2, "e1": 2, "e2": 1, "e3": 2, "e4": 3}, "note": "Great rapport, but too much new vocabulary, no real assessment and mostly repeat-after-me.", "fb": {"s": ["Clear “you should” objective; slides with well-chosen visuals", "Great rapport; co-teachers reflect and adapt lessons together", "Translation used sparingly"], "g": ["Too much new vocabulary (about 4 exposures each); students could not recall it — teach fewer words", "First half spent recalling vocabulary rather than the stated objectives", "No real assessment; let students read first and use spaced repetition", "Replace “OK? / Understand?” with real comprehension checks", "Pair and cold-call lower-level students more carefully"]}, "updatedAt": "2026-12-01T04:30:00Z", "id": "2025F-ah"}, {"name": "ETA F", "term": "Fall 2025", "school": "", "grade": "Grade 7 (Class 711)", "date": "2025-10-04", "scores": {"d1": 3, "d2": 3, "d3": 2, "d4": 2, "e1": 1, "e2": 2, "e3": 2, "e4": 2}, "note": "Lesson reached the “applying” level, but students at the back disengaged and slides were hard to read.", "fb": {"s": ["Lesson reached the “applying” level of Bloom’s taxonomy", "Strong co-planning within the teaching team"], "g": ["Font too small and too much text per slide; back rows could not see", "Students at the back disengaged during presentations; give everyone a listening task", "Too much vocabulary at once; give more models before students speak", "Clapping to welcome only one teacher signals unequal roles"]}, "updatedAt": "2026-12-01T04:30:00Z", "id": "2025F-f"}, {"name": "ETA K", "term": "Fall 2026", "school": "", "grade": "Grade 6", "date": "2026-10-08", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 2, "e1": 3, "e2": 3, "e3": 2, "e4": 3}, "note": "Dynamic zombie game where students asked each other about symptoms in English; strong relationships.", "updatedAt": "2026-12-01T10:10:00Z", "id": "2026F-k", "fb": {"s": ["Dynamic, well-developed lesson on illnesses and symptoms", "Zombie game had students ask each other about symptoms in English", "Strong student–teacher relationships"], "g": ["Make sure the board is visible to everyone", "Add more hand gestures to support comprehension"]}}, {"name": "ETA I", "term": "Fall 2026", "school": "", "grade": "Grade 3–4", "date": "2026-10-21", "scores": {"d1": 3, "d2": 3, "d3": 2, "d4": 2, "e1": 2, "e2": 1, "e3": 3, "e4": 2}, "note": "Clear PPP lesson with seamless co-teaching; new family words needed more support and students had few chances to speak.", "updatedAt": "2026-12-01T10:10:00Z", "id": "2026F-i", "fb": {"s": ["Clear PPP structure from new vocabulary to a family-tree worksheet", "A well-designed slide modelled the worksheet", "Seamless co-teaching; both teachers supported students during the worksheet"], "g": ["Students needed more time and support with cousin, aunt and uncle (could be taught bilingually)", "Simplify the storybook text or show it sentence by sentence; highlight key words", "More interaction: prompt students to speak throughout each activity", "Add more ways to assess learning"]}}, {"name": "ETA H", "term": "Fall 2026", "school": "", "grade": "Grade 5", "date": "2026-10-16", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 2, "e1": 2, "e2": 2, "e3": 3, "e4": 3}, "note": "Hawaiian lei lesson with strong rapport and co-teaching; students need more time to use the target language.", "updatedAt": "2026-12-01T10:10:00Z", "id": "2026F-h", "fb": {"s": ["Hawaiian lei-making brought a real cultural experience into class", "Lots of demonstrating and gestures; strong rapport and co-teaching", "True/false and matching practice led into a making activity"], "g": ["Give students more time to use the language learned in class", "End with each student presenting their lei: “This is my lei. ___ means ___.”", "Keep the target sentence simple and repetitive; add a support worksheet", "Give more wait time when asking the class questions"]}}, {"name": "ETA M", "term": "Fall 2026", "school": "", "grade": "Grade 2", "date": "2026-09-30", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 3, "e1": 3, "e2": 3, "e3": 3, "e4": 3}, "note": "Smooth, well-planned co-taught lesson; second graders understood and responded to a lot of English.", "updatedAt": "2026-12-01T09:50:00Z", "id": "2026F-m", "fb": {"s": ["Clearly planned roles, with teachers switching lead and assist smoothly", "Differentiated challenge word; most students met the objectives", "English classroom phrases used naturally; students eager to speak and praised often", "Formative checks of pronunciation and writing, with anonymous whole-class correction"], "g": ["Limited room for cultural content in this lesson"]}}, {"name": "ETA P", "term": "Fall 2026", "school": "", "grade": "Grade 4", "date": "2026-09-30", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 3, "e1": 2, "e2": 3, "e3": 2, "e4": 3}, "note": "Excellent co-teaching and an all-English ETA; directions need more support and some students sat out the final game.", "updatedAt": "2026-12-01T09:50:00Z", "id": "2026F-p", "fb": {"s": ["Gradual release toward a final charades activity with spoken and written answers", "Excellent co-teaching; the ETA checked on individual students while assisting", "The ETA taught entirely in English with gestures, expressions and visuals"], "g": ["Spend more time on directions: model them or show them on slides", "Some students were less engaged in the final game; use individual whiteboards or a set rotation", "Extend the song: listen first, add gestures, then quiz the vocabulary"]}}, {"name": "ETA T", "term": "Fall 2026", "school": "", "grade": "Grade 6", "date": "2026-10-05", "scores": {"d1": 2, "d2": 3, "d3": 3, "d4": 3, "e1": 3, "e2": 2, "e3": 2, "e4": 3}, "note": "Gradual release to a student-led interview; vary how students respond and specify the skills in the objective.", "updatedAt": "2026-12-01T09:50:00Z", "id": "2026F-t", "fb": {"s": ["Gradual release ending in an interview activity students completed on their own", "Purposeful slides and a well-made virtual board game kept everyone engaged", "Both teachers used effectively; all students met the objective"], "g": ["Name which of the four skills each activity practises in the objective", "Vary how students answer: individually, in pairs, in teams and as a class", "Have the assisting teacher check individual answers one-on-one, especially for shy students", "Decide how to handle students calling out during instruction"]}}, {"name": "ETA Y", "term": "Fall 2026", "school": "", "grade": "Grade 1", "date": "2026-10-06", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 3, "e1": 2, "e2": 3, "e3": 3, "e4": 3}, "note": "Outstanding classroom management in week 6 of Grade 1; natural translanguaging and gradual release.", "updatedAt": "2026-12-01T09:50:00Z", "id": "2026F-y", "fb": {"s": ["Outstanding classroom management for Grade 1", "Translanguaging used naturally to support students who were lost", "Gradual release design with individual accountability"], "g": ["For group activities with props, give each pair a whole set so everyone stays engaged"]}}, {"name": "ETA W", "term": "Fall 2026", "school": "", "grade": "Grade 5–6", "date": "2026-10-07", "scores": {"d1": 3, "d2": 2, "d3": 3, "d4": 2, "e1": 2, "e2": 2, "e3": 1, "e4": 3}, "note": "First month of teaching: well-chosen final activity and great rapport, but translation replaced English.", "updatedAt": "2026-12-01T09:50:00Z", "id": "2026F-w", "fb": {"s": ["Great rapport; students can see her sincere care for them", "Scope and level of language well chosen; the final activity was an excellent SWBAT"], "g": ["Mandarin translation replaced English; move back to English with gestures, pictures and repetition", "Use backward design: final activity → supported practice → preview", "Deepen students’ production of the forms taught, repeating activities if needed", "The LET should not translate immediately; make it clear which teacher is leading", "Advisor note: first month of teaching, so this lesson should not be held against her"]}}, {"name": "ETA AB", "term": "Fall 2026", "school": "", "grade": "Grade 7", "date": "2026-10-02", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 3, "e1": 2, "e2": 2, "e3": 2, "e4": 3}, "note": "Well-aligned four-skills lesson with a worksheet to check each step; students found it hard to focus and relied on Mandarin.", "updatedAt": "2026-12-01T09:50:00Z", "id": "2026F-ab", "fb": {"s": ["All activities aligned with the objectives and covered listening, speaking, reading and writing", "Clear slides; one teacher led while the other circulated and supported", "A worksheet checked understanding at each step, and students corrected earlier work"], "g": ["Students had difficulty paying attention; use a predictable class structure", "Shorten sections, e.g. a five-minute rapid review instead of a fifteen-minute warm-up worksheet", "Give reluctant students other ways to show their learning", "Use simple, familiar English for instructions so students rely less on Mandarin"]}}, {"name": "ETA AD", "term": "Fall 2026", "school": "", "grade": "Grade 5–6", "date": "2026-10-06", "scores": {"d1": 3, "d2": 3, "d3": 2, "d4": 2, "e1": 3, "e2": 2, "e3": 2, "e4": 3}, "note": "Skilful management and met SWBAT; target language slightly too broad and too much teacher talk.", "updatedAt": "2026-12-01T09:50:00Z", "id": "2026F-ad", "fb": {"s": ["Skilful management; students well trained to focus and contribute", "SWBAT met, with flexible multimodal learning", "Embodied, fun demonstration of the storybook vocabulary"], "g": ["Target language scope a little too wide", "Decrease teacher talk; increase student-to-student interaction", "Try the PDP lesson type for receptive skills and plan where students should look", "Learn from the LET’s strategic choices"]}}, {"name": "ETA AJ", "term": "Fall 2026", "school": "", "grade": "Grade 5", "date": "2026-10-15", "scores": {"d1": 2, "d2": 1, "d3": 2, "d4": 1, "e1": 2, "e2": 2, "e3": 1, "e4": 2}, "note": "Strong warm-up, but the game had no clear direction, so learning could not be assessed.", "updatedAt": "2026-12-01T10:10:00Z", "id": "2026F-aj", "fb": {"s": ["Strong warm-up practising likes and dislikes with fruit vocabulary", "Points / class dollar system has potential"], "g": ["After the warm-up the game had no clear direction; students and observers were confused", "The class was too dispersed to assess the learning goals", "Start with existing games before designing new ones, keeping the goal in mind", "The LET felt overwhelmed; Fulbright workshops are open to her"]}}, {"name": "ETA AG", "term": "Spring 2026", "school": "", "grade": "Grade 5", "date": "2026-03-17", "scores": {"d1": 2, "d2": 3, "d3": 3, "d4": 2, "e1": 2, "e2": 3, "e3": 1, "e4": 3}, "note": "Students built sentences independently; all-English directions were hard to follow.", "updatedAt": "2026-12-01T07:20:00Z", "id": "2026S-ag", "fb": {"s": ["Adapted quickly to the blackboard when the tech failed", "Students built the sentence pattern independently in the drawing activity", "Kind, patient teachers; students comfortable"], "g": ["Phonics practice cut short", "Students struggled with directions given entirely in English — add visuals, videos and step-by-step instructions", "Require a response in checks for understanding (yes/no, thumbs)", "Plan each teacher’s role in games; try splitting into two groups"]}}, {"name": "ETA S", "term": "Spring 2026", "school": "", "grade": "Grade 6", "date": "2026-03-24", "scores": {"d1": 3, "d2": 3, "d3": 2, "d4": 2, "e1": 2, "e2": 2, "e3": 2, "e4": 2}, "note": "Phonics activities on target; too much time on writing and more enthusiasm needed.", "updatedAt": "2026-12-01T07:20:00Z", "id": "2026S-s", "fb": {"s": ["All activities centred on the target phonemes", "Smart board used for listening and participation", "Lesson supported the LET’s main goals"], "g": ["A lot of time went to writing; some students need a purely phonetic focus", "More encouragement and enthusiasm to involve students and get them speaking", "Give extra examples and do the first item together", "Close the unit with a review"]}}, {"name": "ETA A", "term": "Spring 2026", "school": "", "grade": "Grade 3", "date": "2026-03-30", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 3, "e1": 3, "e2": 3, "e3": 3, "e4": 3}, "note": "Clear improvement: much less Mandarin, modelled instructions, well-aligned review.", "updatedAt": "2026-12-01T07:20:00Z", "id": "2026S-a", "fb": {"s": ["Activities aligned with the review goals; built from recall to use", "Noticeably less Chinese; instructions were demonstrated", "Every student addressed by name and supported"], "g": ["The room sometimes got loud during activities (teachers redirected)"]}}, {"name": "ETA G", "term": "Spring 2026", "school": "", "grade": "Grade 1–2", "date": "2026-04-07", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 2, "e1": 2, "e2": 3, "e3": 3, "e4": 3}, "note": "A model co-teaching relationship; mostly English with differentiated questions.", "updatedAt": "2026-12-01T07:30:00Z", "id": "2026S-g", "fb": {"s": ["Seamless co-teaching with clearly shared roles", "Simple, slow English with gestures; almost entirely in English", "Differentiated questions for different levels"], "g": ["Add a clearer check of what each student learned", "Make sure every student participates"]}}, {"name": "ETA AC", "term": "Spring 2026", "school": "", "grade": "Lower grades", "date": "2026-04-08", "scores": {"d1": 2, "d2": 1, "d3": 1, "d4": 2, "e1": 2, "e2": 1, "e3": 2, "e4": 3}, "note": "CLIL music lesson with little English practice; vocabulary too advanced and mostly in Mandarin.", "updatedAt": "2026-12-01T07:20:00Z", "id": "2026S-ac", "fb": {"s": ["Comfortable class; students connected with the music teacher", "LET checked understanding with a melody task and quiz"], "g": ["Little English practice integrated into the lesson", "Italian music terms (forte, fortissimo) too advanced; teach common English words", "Lesson mostly in Mandarin; the ETA was not actively involved", "Use songs with English lyrics"]}}, {"name": "ETA C", "term": "Spring 2026", "school": "", "grade": "Grade 5", "date": "2026-04-09", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 2, "e1": 2, "e2": 2, "e3": 2, "e4": 3}, "note": "Many modalities and wide participation; the ETA can simplify her language.", "updatedAt": "2026-12-01T07:30:00Z", "id": "2026S-c", "fb": {"s": ["Video, real objects and written work gave many modalities", "Low-risk options for shy students; frequent praise", "The ETA led an engaging game"], "g": ["Assessment was informal circulation only", "The ETA should use simpler language with fewer filler words before translating", "Give more students individual speaking turns", "Make instructions simpler and clearer"]}}, {"name": "ETA K", "term": "Spring 2026", "school": "", "grade": "Grade 3", "date": "2026-04-10", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 3, "e1": 3, "e2": 3, "e3": 3, "e4": 3}, "note": "Excellent modelling → guided → independent sequence; every student spoke.", "updatedAt": "2026-12-01T07:20:00Z", "id": "2026S-k", "fb": {"s": ["Modelling, guided practice and independent practice in an excellent sequence", "Egg hunt required students to ask teachers questions in English", "Every student, including reluctant ones, spoke"], "g": ["No major suggestions"]}}, {"name": "ETA B", "term": "Spring 2026", "school": "", "grade": "Grade 5", "date": "2026-04-13", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 3, "e1": 3, "e2": 3, "e3": 3, "e4": 3}, "note": "Seamless co-teaching and multiple rounds of practice; went beyond the planned pattern.", "updatedAt": "2026-12-01T07:20:00Z", "id": "2026S-b", "fb": {"s": ["Multiple rounds of reading, listening and speaking practice", "Seamless co-teaching and transitions, using timers", "Individual attention during skits"], "g": ["Use GIFs to distinguish similar words (fever vs. cold)", "Use sticky tack instead of folders for the skit"]}}, {"name": "ETA AA", "term": "Spring 2026", "school": "", "grade": "Grade 5–6", "date": "2026-04-20", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 2, "e1": 3, "e2": 3, "e3": 2, "e4": 2}, "note": "Listening, writing and speaking combined in one activity; smooth transitions.", "updatedAt": "2026-12-01T07:30:00Z", "id": "2026S-aa", "fb": {"s": ["Whiteboard activity combined listening, writing and speaking", "Smooth transitions with little dead time", "Students given room to think and answer in full sentences"], "g": ["Keep digital copies of worksheets for students who forget them", "Briefly review the iPad warm-up words before moving on", "Make the check of student learning more systematic", "Make instructions clearer", "Give more encouragement and praise"]}}, {"name": "ETA X", "term": "Spring 2026", "school": "", "grade": "", "date": "2026-04-21", "scores": {"d1": 3, "d2": 3, "d3": 2, "d4": 3, "e1": 3, "e2": 3, "e3": 3, "e4": 3}, "note": "Excellent execution with ample speaking; some book vocabulary slightly advanced.", "updatedAt": "2026-12-01T07:20:00Z", "id": "2026S-x", "fb": {"s": ["Ample speaking and reading practice", "Strong relationships and classroom management", "Activities modelled before students tried them"], "g": ["Some book vocabulary was a bit advanced", "Bridge the ETA’s and LET’s parts of the lesson more"]}}, {"name": "ETA R", "term": "Spring 2026", "school": "", "grade": "Grade 2", "date": "2026-04-22", "scores": {"d1": 3, "d2": 2, "d3": 3, "d4": 1, "e1": 2, "e2": 1, "e3": 2, "e4": 3}, "note": "Strong routines and individual questioning; a practice section was cut without notice.", "updatedAt": "2026-12-01T07:30:00Z", "id": "2026S-r", "fb": {"s": ["Clear routines from entry to exit; strong expectations", "Students called by name, with praise", "Checks for understanding (thumbs, yes/no)"], "g": ["The LET skipped the practice section, leaving students underprepared for the final task", "Agree in advance which parts can be shortened", "Students need much more speaking time", "Add a clear final check of learning", "Make sure every student participates"]}}, {"name": "ETA U", "term": "Spring 2026", "school": "", "grade": "Grade 2", "date": "2026-04-24", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 3, "e1": 3, "e2": 3, "e3": 3, "e4": 3}, "note": "Excellent, student-centred lesson; every Mandarin explanation paired with English.", "updatedAt": "2026-12-01T07:20:00Z", "id": "2026S-u", "fb": {"s": ["Activities grew steadily in complexity", "Mandarin always paired with the same sentence in English", "Students constantly active; nearly 100% participation"], "g": ["Some background chatter during parts of the lesson"]}}, {"name": "ETA Q", "term": "Spring 2026", "school": "", "grade": "Grade 3", "date": "2026-05-08", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 3, "e1": 3, "e2": 3, "e3": 2, "e4": 3}, "note": "Mother’s Day cards gave English a real purpose; outstanding routines.", "updatedAt": "2026-12-01T07:20:00Z", "id": "2026S-q", "fb": {"s": ["All four skills used; cards gave writing a real purpose", "Outstanding classroom routines", "Groups both asked and answered questions"], "g": ["Add more images and gestures to support adjective meanings"]}}, {"name": "ETA AF", "term": "Spring 2026", "school": "", "grade": "Grade 2", "date": "2026-04-30", "scores": {"d1": 2, "d2": 3, "d3": 3, "d4": 2, "e1": 3, "e2": 3, "e3": 3, "e4": 3}, "note": "Almost entirely in English; students presented independently.", "updatedAt": "2026-12-01T07:20:00Z", "id": "2026S-af", "fb": {"s": ["Many rounds of practice prepared students for the final presentation", "Personalised slides; almost entirely in English", "Strong team teaching"], "g": ["Objective 3 (“express thoughts”) still vague", "Highlight key words in the projected storybook", "Add transitions between storybook pages"]}}, {"name": "ETA AE", "term": "Spring 2026", "school": "", "grade": "", "date": "", "scores": {"d1": 2, "d2": 2, "d3": 2, "d4": 1, "e1": 1, "e2": 1, "e3": 2, "e4": 2}, "note": "No individual speaking; group work happened in Mandarin and students still could not read their own sentences aloud.", "updatedAt": "2026-12-01T06:40:00Z", "id": "2026S-ae", "fb": {"s": ["Clear division of roles with the LET", "When students did not understand, the teachers translated or adjusted together right away"], "g": ["Still no individual speaking; group work was conducted in Mandarin", "Have groups answer together, or mix levels within groups", "Students could write the sentences but, as last semester, could not read them aloud on their own"]}}, {"name": "ETA O", "term": "Spring 2026", "school": "", "grade": "", "date": "", "scores": {"d1": 2, "d2": 2, "d3": 2, "d4": 1, "e1": 2, "e2": 1, "e3": 2, "e4": 2}, "note": "", "updatedAt": "2026-12-01T06:40:00Z", "id": "2026S-o"}, {"name": "ETA L", "term": "Spring 2026", "school": "", "grade": "Grade 6 (603)", "date": "2026-04-16", "scores": {"d1": 2, "d2": 2, "d3": 2, "d4": 2, "e1": 1, "e2": 1, "e3": 2, "e4": 3}, "note": "Students designed their own map and timeline; speaking tasks were long and repetitive and it was hard to see who was doing the task.", "updatedAt": "2026-12-01T06:40:00Z", "id": "2026S-l", "fb": {"s": ["Students designed their own map and timeline, which doubled as a study guide", "Co-teaching and joint planning improved since last semester"], "g": ["Use a visual timer, and ask students to explain the task before the LET translates", "Split roles (one teacher checks writing, one practises speaking) — try station teaching", "Speaking tasks were too similar and too long; follow up with a whole-class speaking game", "Give listening students a task during presentations (e.g., repeat the sentence back)", "Chattier class: both teachers should circulate and use attention-getters"]}}, {"name": "ETA Y", "term": "Spring 2026", "school": "", "grade": "", "date": "", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 2, "e1": 3, "e2": 3, "e3": 3, "e4": 3}, "note": "", "updatedAt": "2026-12-01T06:40:00Z", "id": "2026S-y"}, {"name": "ETA AH", "term": "Spring 2026", "school": "", "grade": "", "date": "", "scores": {"d1": 2, "d2": 2, "d3": 2, "d4": 2, "e1": 1, "e2": 1, "e3": 2, "e4": 3}, "note": "", "updatedAt": "2026-12-01T06:40:00Z", "id": "2026S-ah"}, {"name": "ETA F", "term": "Spring 2026", "school": "", "grade": "", "date": "", "scores": {"d1": 3, "d2": 2, "d3": 3, "d4": 2, "e1": 1, "e2": 1, "e3": 3, "e4": 3}, "note": "", "updatedAt": "2026-12-01T06:40:00Z", "id": "2026S-f"}, {"term": "Fall 2026", "id": "2026F-ak", "scores": {"d1": 3, "d2": 3, "d3": 2, "d4": 2, "e1": 3, "e2": 2, "e3": 2, "e4": 3}, "note": "Lively Thanksgiving review with TPR songs and clear final-activity directions; demonstrate more steps and drill tricky words.", "fb": {"s": ["TPR, singing and dancing worked very well to open the lesson", "Distracting student was included in a way that helped classroom management", "Clear directions and demo for the final cornucopia activity; good use of a timer"], "g": ["Have students say the letters aloud every class to maximise speaking", "Push further: greetings at the door (“What’s your name?”)", "Demonstrate writing and transitions with the LET before students start", "Drill difficult words (e.g., drumstick) a few more times"]}, "updatedAt": "2026-12-01T10:10:00Z", "name": "ETA AK", "school": "", "grade": "Grade 1", "date": "2026-11-17"}, {"term": "Fall 2026", "id": "2026F-j", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 3, "e1": 3, "e2": 3, "e3": 3, "e4": 3}, "note": "Fantastic, well-prepared lesson with differentiated questioning for every child.", "fb": {"s": ["Every activity furthered the objectives; students read, listened and spoke", "Questions tailored to each child in a multi-level class", "Simple, clear directions; constant praise and gentle scaffolding"], "g": ["The ETA was mostly an assistant; give her parts of the lesson to lead", "Next time, show an everyday class rather than a demonstration lesson"]}, "updatedAt": "2026-12-01T10:10:00Z", "name": "ETA J", "school": "", "grade": "Grade 3–4", "date": "2026-11-03"}, {"term": "Fall 2026", "id": "2026F-ai", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 2, "e1": 3, "e2": 2, "e3": 2, "e4": 3}, "note": "Student-centred song lesson with individual attention; co-teaching is new and directions may need some Mandarin.", "fb": {"s": ["Activities targeted words students had struggled with", "Lots of individual and small-group attention", "Students comfortable and eager; simple, slow ETA language"], "g": ["Co-teaching is new for the LET and school; build co-planning and communication", "Some Mandarin for instructions may help beginners", "Add more gestures and set classroom phrases"]}, "updatedAt": "2026-12-01T10:10:00Z", "name": "ETA AI", "school": "", "grade": "Grade 1–2", "date": "2026-10-29"}, {"term": "Fall 2026", "id": "2026F-d", "scores": {"d1": 3, "d2": 3, "d3": 2, "d4": 3, "e1": 3, "e2": 3, "e3": 2, "e4": 3}, "note": "Well-planned review with active monitoring; students spoke in front of peers with applause.", "fb": {"s": ["Activities directly aligned with the objectives; groups ready on arrival", "Active monitoring identified who needed more practice before the exam", "Students encouraged to speak in front of peers, with applause"], "g": ["Show the worksheet section by section to avoid confusion", "Add word banks for words outside the lesson content", "The LET translated when students did not understand; keep instructions in familiar English"]}, "updatedAt": "2026-12-01T10:10:00Z", "name": "ETA D", "school": "", "grade": "Grade 6", "date": "2026-10-27"}, {"term": "Fall 2026", "id": "2026F-n", "scores": {"d1": 3, "d2": 2, "d3": 3, "d4": 3, "e1": 2, "e2": 3, "e3": 2, "e4": 3}, "note": "Joyful, interactive telling-time lesson; the ETA adjusted to students’ level on the spot.", "fb": {"s": ["Engaging song video, online clock and electronic dice", "The ETA pivoted quickly when students were more advanced; inferring the “oh” rule added challenge", "Excellent teamwork; roll-call phrases checked every student’s pronunciation"], "g": ["Fewer activities, each for longer, may be more effective", "Bolder students answered first; bring more students in from the start", "Use standard classroom commands; the LET should give more wait time before translating"]}, "updatedAt": "2026-12-01T10:10:00Z", "name": "ETA N", "school": "", "grade": "Grade 4", "date": "2026-10-27"}, {"term": "Fall 2026", "id": "2026F-z", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 2, "e1": 3, "e2": 3, "e3": 2, "e4": 3}, "note": "Engaging review where students were eager and unafraid to speak; no formal assessment.", "fb": {"s": ["All activities aligned with the objectives", "Students eager and unafraid to speak in front of the class", "Game rules thought through and clearly explained"], "g": ["No formal assessment (games were used to gauge progress)", "Use simple, familiar English for directions to reduce reliance on Mandarin"]}, "updatedAt": "2026-12-01T10:10:00Z", "name": "ETA Z", "school": "", "grade": "Grade 4", "date": "2026-10-19"}, {"term": "Fall 2026", "id": "2026F-e", "scores": {"d1": 3, "d2": 3, "d3": 3, "d4": 2, "e1": 2, "e2": 2, "e3": 2, "e4": 2}, "note": "Good reading lesson with LET–ETA cooperation; needs rules on yelling, more inclusive reading and more modelling.", "fb": {"s": ["The lesson overall was really good", "Good cooperation between the LET and ETA"], "g": ["Set rules to avoid excessive yelling", "Make reading a more group-inclusive activity", "Model more and add supports, e.g. book phrases to follow along", "Get students moving"]}, "updatedAt": "2026-12-01T10:10:00Z", "name": "ETA E", "school": "", "grade": "Grade 3", "date": "2026-11-02"}, {"name": "ETA L", "term": "Fall 2026", "school": "", "grade": "Grade 7", "date": "2026-11-24", "scores": {"d1": 3, "d2": 3, "d3": 1, "d4": 1, "e1": 1, "e2": 1, "e3": 2, "e4": 3}, "note": "Creative, real-life vocabulary on weather and climates; instructions unclear and only some students repeated the words.", "updatedAt": "2026-12-01T11:35:00Z", "id": "2026F-l", "fb": {"s": ["Creative content close to real life: weather and the climates of different places (climate vs. weather)", "Fresh, interesting vocabulary"], "g": ["Activities did not come with enough instructions", "Only some students repeated the words; the rest did not join in", "The whole lesson was vocabulary only, with no other practice"]}}, {"name": "ETA V", "term": "Fall 2026", "school": "", "grade": "Grade 4", "date": "2026-10-22", "scores": {"d1": 2, "d2": 2, "d3": 3, "d4": 2, "e1": 2, "e2": 2, "e3": 2, "e4": 2}, "note": "Smooth pacing and great co-teaching with the LET; individual worksheets made it hard for teachers to monitor everyone.", "updatedAt": "2026-12-01T11:35:00Z", "id": "2026F-v", "fb": {"s": ["Works very well with the LET", "Smooth lesson pacing", "Students followed instructions and stayed focused"], "g": ["Each student worked alone on a sheet, so the teachers could not monitor everyone", "Group students to help each other and check work group by group"]}}];
+const KEY='ntp-obs-public-v4';try{localStorage.removeItem('ntp-obs-demo-en-v3')}catch(e){}try{localStorage.removeItem('ntp-obs-demo-en-v2')}catch(e){}try{localStorage.removeItem('ntp-obs-demo-en-v1')}catch(e){}const AKEY='ntp-obs-anon';
 function load(){return SEED.map(r=>JSON.parse(JSON.stringify(r)))}
-function persist(){}
-let rows=load(); let db=true; let editing=null; let term='';
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(rows))}catch(e){}}
+let rows=load(); let db=true; let editing=null;
 const $=id=>document.getElementById(id);
-let anon=false;
+let anon=true;
 function codeMap(){const names=[...new Set(rows.map(r=>r.name))].sort();const m={};names.forEach((n,i)=>{let s='',k=i;do{s=String.fromCharCode(65+k%26)+s;k=Math.floor(k/26)-1}while(k>=0);m[n]='ETA '+s});return m}
 let CODES={};
-const dn=r=>anon?(CODES[r.name]||'ETA'):r.name;
+const dn=r=>r.name;const fn=r=>/^ETA /.test(String(r.name||''))?String(r.name):String(r.name||'').split(' ')[0];
 const ds=r=>anon?'':(r.school||'');
 
-D.forEach(([,t])=>{const li=document.createElement('li');li.textContent=t;$('rubricD').appendChild(li)});
-E.forEach(([,t])=>{const li=document.createElement('li');li.textContent=t;$('rubricE').appendChild(li)});
+const RUB={"d1": ["Objectives are specific and measurable (SWBAT), and the whole lesson clearly works toward them.", "Objectives are stated but vague or too broad, or only partly reflected in the lesson.", "No clear objective; it is unclear what students should be able to do by the end."], "d2": ["Every activity builds toward the objective, and class time goes to the target language.", "Most activities align, but some time goes to off-target content or a practice step is missing.", "Main activities are disconnected from the objective (e.g., a game unrelated to the target language)."], "d3": ["Language load suits the students; new words are manageable and tasks are challenging but achievable.", "Some content is too hard or too easy (e.g., too many new words) and needs extra support.", "Content is clearly beyond or below students’ level; most students cannot engage with it."], "d4": ["A planned check shows what each student learned (individual presentation, exit task, checked worksheet).", "Only informal or whole-class checks (teacher observation, choral answers), or not every student completes the final task.", "No check of learning; the teachers cannot tell whether students met the objective."], "e1": ["Every student gets a turn, and teachers deliberately bring in quiet students.", "Most students take part, but some dominate or sit out parts of the lesson.", "Only a few students (e.g., the front rows) take part; many are off task."], "e2": ["Each student speaks or produces English individually, with substantial student talk time.", "Student talk is mostly choral or group-based, or individual output is brief.", "Students produce little English; teacher talk or Mandarin dominates."], "e3": ["Directions are modelled or demonstrated and checked; students start tasks without confusion.", "Students follow after repetition or translation, with some confusion.", "Many students do not know what to do; the activity breaks down or depends entirely on translation."], "e4": ["Warm and encouraging; frequent praise; students are comfortable taking risks.", "Generally positive, but encouragement is limited or uneven, or there is some tension or noise.", "Tense or negative climate (e.g., yelling); students are reluctant to speak."]};
+{const tb=$('rbTable');const hr=document.createElement('tr');['Indicator','1 · Not met','2 · Partly met','3 · Met'].forEach(h=>{const th=document.createElement('th');th.textContent=h;hr.appendChild(th)});const th0=document.createElement('thead');th0.appendChild(hr);tb.appendChild(th0);
+ const bd=document.createElement('tbody');[['Lesson Design (x-axis)',D],['Student Engagement (y-axis)',E]].forEach(([g,list])=>{const gr=document.createElement('tr');gr.className='grp';const gc=document.createElement('td');gc.colSpan=4;gc.textContent=g;gr.appendChild(gc);bd.appendChild(gr);
+  list.forEach(([k,t])=>{const tr=document.createElement('tr');const c0=document.createElement('td');c0.textContent=t;c0.className='ind0';tr.appendChild(c0);RUB[k].slice().reverse().forEach(x=>{const c=document.createElement('td');c.textContent=x;tr.appendChild(c)});bd.appendChild(tr)})});tb.appendChild(bd)}
 function buildInd(fs,list){list.forEach(([k,t])=>{
   const w=document.createElement('div');w.className='ind';
   const s=document.createElement('span');s.className='t';s.textContent=t;w.appendChild(s);
   const g=document.createElement('span');g.className='seg';g.setAttribute('role','radiogroup');g.setAttribute('aria-label',t);
   [1,2,3].forEach(v=>{const l=document.createElement('label');const i=document.createElement('input');i.type='radio';i.name=k;i.value=v;i.id=k+'_'+v;
-    const sp=document.createElement('span');sp.textContent=v+' '+LEVEL[v-1];l.append(i,sp);g.appendChild(l)});
+    const sp=document.createElement('span');sp.textContent=v+' '+LEVEL[v-1];l.title=RUB[k][3-v];l.append(i,sp);g.appendChild(l)});
   w.appendChild(g);fs.appendChild(w)})}
 buildInd($('fsD'),D);buildInd($('fsE'),E);
+document.querySelectorAll('#form input,#form select,#form textarea').forEach(el=>{if(el.type==='radio')el.disabled=true;else el.readOnly=true});
 
 const sum=(s,keys)=>keys.reduce((a,[k])=>a+(Number(s&&s[k])||0),0);
 const scoreD=r=>sum(r.scores,D), scoreE=r=>sum(r.scores,E);
 function quad(r){const hd=scoreD(r)>=8,he=scoreE(r)>=8;return hd&&he?1:(!hd&&he?2:(hd&&!he?3:4))}
-function termKey(t){const s=String(t||'');const m=s.match(/(\d{4})/);if(!m)return 0;return Number(m[1])*2+(/fall|秋/i.test(s)?1:0)}
+function parseTerm(t){const s=String(t||'');let m=s.match(/(\d{4})\s*[-–]\s*(\d{4})/);
+  if(m){return {y:Number(m[1]),s:/second|2nd|S2|下/i.test(s)?2:1}}
+  m=s.match(/(\d{4})/);if(!m)return null;const y=Number(m[1]);
+  if(/spring|春/i.test(s))return {y:y-1,s:2};return {y,s:1}}
+const yearLabel=y=>y+'–'+(y+1);
+const semLabel=s=>s===1?'First semester':'Second semester';
+const termLabel=p=>yearLabel(p.y)+' '+semLabel(p.s);
+const shortTerm=t=>{const p=parseTerm(t);return p?(p.y+'–'+String(p.y+1).slice(2)+' · '+(p.s===1?'1st':'2nd')+' sem'):t};
+function termKey(t){const p=parseTerm(t);return p?p.y*2+p.s:0}
+rows.forEach(r=>{const p=parseTerm(r.term);if(p)r.term=termLabel(p)});
 
 function terms(){return [...new Set(rows.map(r=>r.term).filter(Boolean))].sort((a,b)=>termKey(b)-termKey(a))}
+let selYear=null, selSem=null;
+function years(){return [...new Set(rows.map(r=>(parseTerm(r.term)||{}).y).filter(Boolean))].sort((a,b)=>a-b)}
+function semsIn(y){return new Set(rows.map(r=>parseTerm(r.term)).filter(p=>p&&p.y===y).map(p=>p.s))}
 function renderTerms(){
-  const ts=terms(); const sel=$('term'); const prev=term;
+  const ys=years(); const sel=$('year');
   sel.innerHTML='';
-  ts.forEach(t=>{const o=document.createElement('option');o.value=t;o.textContent=t;sel.appendChild(o)});
-  const all=document.createElement('option');all.value='__all';all.textContent='All semesters';sel.appendChild(all);
-  term=ts.includes(prev)||prev==='__all'?prev:(ts[0]||'__all'); sel.value=term;
-  const dl=$('termList');dl.innerHTML='';ts.forEach(t=>{const o=document.createElement('option');o.value=t;dl.appendChild(o)});
+  ys.forEach(y=>{const o=document.createElement('option');o.value=y;o.textContent=yearLabel(y);sel.appendChild(o)});
+  const all=document.createElement('option');all.value='__all';all.textContent='All years';sel.appendChild(all);
+  if(selYear!=='__all'&&!ys.includes(selYear))selYear=ys[0]||'__all';
+  sel.value=String(selYear);
+  if(selYear!=='__all'){const ss=semsIn(selYear);if(selSem!=='both'&&!ss.has(selSem))selSem=ss.has(2)?2:(ss.has(1)?1:'both')}
+  renderSemTabs();
+  const dl=$('termList');dl.innerHTML='';ys.forEach(y=>{const o=document.createElement('option');o.value=yearLabel(y);dl.appendChild(o)});
 }
-function current(){return rows.filter(r=>term==='__all'||r.term===term)}
+function renderSemTabs(){
+  const box=$('semTabs');box.hidden=selYear==='__all';
+  const ss=selYear==='__all'?new Set():semsIn(selYear);
+  box.querySelectorAll('button').forEach(b=>{const v=b.dataset.sem==='both'?'both':Number(b.dataset.sem);
+    const n=v==='both'?null:rows.filter(r=>{const p=parseTerm(r.term);return p&&p.y===selYear&&p.s===v}).length;
+    b.textContent=v==='both'?'Whole year':semLabel(v)+' ('+n+')';
+    b.disabled=v!=='both'&&!ss.has(v);b.setAttribute('aria-pressed',String(v===selSem))});
+}
+const term=null;
+function multiTerm(){return selYear==='__all'||selSem==='both'}
+function current(){return rows.filter(r=>{if(selYear==='__all')return true;const p=parseTerm(r.term);return p&&p.y===selYear&&(selSem==='both'||p.s===selSem)})}
 
 function render(){
   CODES=codeMap();renderCompare();
@@ -250,10 +470,10 @@ function render(){
     const row=document.createElement('div');row.className='row';row.tabIndex=0;row.setAttribute('role','button');
     const who=document.createElement('div');who.className='who';
     const b=document.createElement('b');b.textContent=dn(r);
-    const sm=document.createElement('small');sm.textContent=[ds(r),r.grade,term==='__all'?r.term:''].filter(Boolean).join('・');
+    const sm=document.createElement('small');sm.textContent=[ds(r),r.grade,multiTerm()?shortTerm(r.term):''].filter(Boolean).join('・');
     who.append(b,sm);
     const prev=rows.filter(x=>x.name===r.name&&termKey(x.term)<termKey(r.term)).sort((a,b)=>termKey(b.term)-termKey(a.term))[0];
-    if(prev){const t=document.createElement('div');t.className='trend';t.textContent=prev.term+': '+Q[quad(prev)][0].slice(0,1)+' → now: '+Q[quad(r)][0].slice(0,1);who.appendChild(t)}
+    if(prev){const t=document.createElement('div');t.className='trend';t.textContent=shortTerm(prev.term)+': '+Q[quad(prev)][0].slice(0,1)+' → now: '+Q[quad(r)][0].slice(0,1);who.appendChild(t)}
     const nd=document.createElement('span');nd.className='num';nd.textContent=scoreD(r);
     const ne=document.createElement('span');ne.className='num';ne.textContent=scoreE(r);
     const p=document.createElement('span');p.className='pill '+Q[quad(r)][1];p.textContent=Q[quad(r)][0];
@@ -263,8 +483,117 @@ function render(){
     ro.appendChild(row)});
 }
 
+let view='map';try{const v=localStorage.getItem('ntp-obs-view2');if(v==='box'||v==='map'||v==='progress'||v==='reliability')view=v}catch(e){}
+document.querySelectorAll('.vt button').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.v;try{localStorage.setItem('ntp-obs-view2',view)}catch(e){}render()}));
+const PAL=['#2F6B4A','#3D6FA8','#B4582E','#7A4FA0','#1F7F86','#A0435E','#6B7A2A','#8A5A1E','#3E5C8A','#9A3F2E'];
+const ini=n=>{const t=String(n||'');if(/^ETA /.test(t))return t.slice(4);return t.includes('.')?t.replace(/\./g,'').slice(0,3):t.split(/\s+/).filter(Boolean).map(w=>w[0]).join('').slice(0,2).toUpperCase()};
+const pc=n=>{let h=0;for(const c of String(n))h=(h*31+c.charCodeAt(0))>>>0;return PAL[h%PAL.length]};
+const cssv=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function renderBox(list){
+  const box=$('chart');box.innerHTML='';
+  const wrap=document.createElement('div');wrap.className='bx';
+  const yl=document.createElement('div');yl.className='yl';yl.textContent='STUDENT ENGAGEMENT →';
+  const g2=document.createElement('div');g2.className='grid2';
+  const n=list.length||1;
+  [[2,'High engagement · lower design'],[1,'High on both'],[4,'Lower on both'],[3,'High design · lower engagement']].forEach(([q,lv])=>{
+    const items=list.filter(r=>quad(r)===q).sort((a,b)=>(scoreD(b)+scoreE(b))-(scoreD(a)+scoreE(a))||dn(a).localeCompare(dn(b)));
+    const el=document.createElement('section');el.className='qb';el.style.setProperty('--qc',cssv('--'+Q[q][1]+'ink'));
+    const h=document.createElement('div');h.className='qh';const a=document.createElement('span');a.textContent=Q[q][0];const b=document.createElement('span');b.textContent=items.length+' · '+Math.round(items.length/n*100)+'%';h.append(a,b);
+    const l=document.createElement('div');l.className='lv';l.textContent=lv;
+    const c=document.createElement('div');c.className='chips';
+    items.forEach(r=>{const bt=document.createElement('button');bt.type='button';bt.className='chip';bt.title='Design '+scoreD(r)+' · Engagement '+scoreE(r);
+      const i=document.createElement('i');i.style.background=pc(r.name);i.textContent=ini(r.name);
+      const t=document.createElement('span');t.textContent=fn(r);
+      const sm=document.createElement('small');sm.textContent='D'+scoreD(r)+' · E'+scoreE(r);
+      bt.append(i,t,sm);bt.addEventListener('click',()=>openEditor(r));c.appendChild(bt)});
+    if(!items.length){const e=document.createElement('p');e.className='note';e.style.margin='0';e.textContent='No ETAs here';c.appendChild(e)}
+    el.append(h,l,c);g2.appendChild(el)});
+  const xl=document.createElement('div');xl.className='xl';xl.innerHTML='<span>Lower design (4–7)</span><span>High design (8–12)</span>';
+  const xt=document.createElement('div');xt.className='xt';xt.textContent='LESSON DESIGN →';
+  wrap.append(yl,g2,xl,xt);box.appendChild(wrap);
+}
+function renderMap(list){
+  const box=$('chart');box.innerHTML='';
+  const map=document.createElement('div');map.className='map';
+  const pl=document.createElement('div');pl.className='plot';
+  const X=v=>(v-3.5)/9*100, Y=v=>(12.5-v)/9*100;
+  const add=(cls,st,txt)=>{const e=document.createElement('div');e.className=cls;Object.assign(e.style,st);if(txt!=null)e.textContent=txt;pl.appendChild(e);return e};
+  const m=X(7.5),my=Y(7.5);
+  [[2,0,0,m,my],[1,m,0,100-m,my],[4,0,my,m,100-my],[3,m,my,100-m,100-my]].forEach(([q,l,t,w,h])=>{
+    add('qa',{left:l+'%',top:t+'%',width:w+'%',height:h+'%',background:cssv('--'+Q[q][1])});
+    const pos={left:(l+w/2)+'%',top:(t+h/2)+'%',transform:'translate(-50%,-50%)'};
+    add('qn',Object.assign({color:cssv('--'+Q[q][1]+'ink'),opacity:.5,fontSize:'clamp(16px,2.2vw,26px)',whiteSpace:'nowrap'},pos),Q[q][0]);
+  });
+  for(let v=4;v<=12;v++){add('gl',{left:X(v)+'%',top:0,bottom:0,width:'1px'});add('gl',{top:Y(v)+'%',left:0,right:0,height:'1px'});
+    add('tk',{left:X(v)+'%',bottom:'-24px',transform:'translateX(-50%)'},v);add('tk',{top:Y(v)+'%',left:'-28px',transform:'translateY(-50%)'},v)}
+  add('mid',{left:m+'%',top:0,bottom:0,width:'2px'});add('mid',{top:my+'%',left:0,right:0,height:'2px'});
+  const groups={};list.forEach(r=>{const k=scoreD(r)+','+scoreE(r);(groups[k]=groups[k]||[]).push(r)});
+  Object.values(groups).forEach(g=>{
+    g.sort((a,b)=>dn(a).localeCompare(dn(b)));
+    const cols=Math.min(g.length,3),rows=Math.ceil(g.length/cols),SX=42,SY=48;
+    g.forEach((r,i)=>{const c=i%cols,rw=Math.floor(i/cols);
+      const dx=(c-(cols-1)/2)*SX,dy=(rw-(rows-1)/2)*SY;
+      const b=document.createElement('button');b.type='button';b.className='dotp';
+      b.style.left=`calc(${X(scoreD(r))}% + ${dx}px)`;b.style.top=`calc(${Y(scoreE(r))}% + ${dy}px)`;
+      b.title=dn(r)+' — design '+scoreD(r)+', engagement '+scoreE(r);b.setAttribute('aria-label',b.title);
+      const i2=document.createElement('i');i2.style.background=pc(r.name);i2.textContent=ini(r.name);
+      const sp=document.createElement('span');sp.textContent=fn(r);b.append(i2,sp);
+      b.addEventListener('click',()=>openEditor(r));pl.appendChild(b)})});
+  const yt=document.createElement('div');yt.className='yt';yt.textContent='Student Engagement (4–12) →';
+  const xt=document.createElement('div');xt.className='xt';xt.textContent='Lesson Design (4–12) →';
+  map.append(yt,pl,xt);box.appendChild(map);
+}
+const LBL={d1:'objectives',d2:'alignment',d3:'difficulty',d4:'assessment',e1:'participation',e2:'student talk',e3:'instructions',e4:'atmosphere'};
+function renderProgress(){
+  const box=$('chart');box.innerHTML='';
+  const yrs=years();const y=selYear==='__all'?yrs.find(v=>semsIn(v).has(1)&&semsIn(v).has(2)):selYear;
+  const pairs=[];
+  if(y!=null)rows.filter(r=>{const p=parseTerm(r.term);return p&&p.y===y&&p.s===1}).forEach(a=>{const b=rows.find(r=>{const p=parseTerm(r.term);return p&&p.y===y&&p.s===2&&r.name===a.name});if(b)pairs.push([a,b])});
+  const hd=document.createElement('p');hd.className='pg-head';
+  if(!pairs.length){hd.textContent='Progress compares the first and second semester of the same academic year. Choose a year with both (e.g. 2025–2026).';box.appendChild(hd);return}
+  hd.textContent=yearLabel(y)+' · first semester → second semester · '+pairs.length+' ETAs';box.appendChild(hd);
+  const delta=([a,b])=>scoreD(b)+scoreE(b)-scoreD(a)-scoreE(a);
+  const cols=document.createElement('div');cols.className='pgcols';
+  const bar=(lab,v1,v2,c)=>{const w=document.createElement('div');w.className='pgbar';
+    const l=document.createElement('span');l.className='pl';l.textContent=lab;
+    const t=document.createElement('span');t.className='tr';
+    const s1=document.createElement('span');s1.className='s1';s1.style.width=(v1/12*100)+'%';
+    const s2=document.createElement('span');s2.className='s2';s2.style.width=(v2/12*100)+'%';s2.style.background=c;
+    t.append(s1,s2);const n=document.createElement('span');n.className='pn';n.textContent=v1+' → '+v2;w.append(l,t,n);return w};
+  [['Improved','↑',p=>delta(p)>0,'--green'],['No change','=',p=>delta(p)===0,'--muted'],['Declined','↓',p=>delta(p)<0,'--q4ink']].forEach(([t,ar,f,v])=>{
+    const its=pairs.filter(f).sort((p1,p2)=>Math.abs(delta(p2))-Math.abs(delta(p1))||dn(p1[1]).localeCompare(dn(p2[1])));
+    const c=document.createElement('section');c.className='pgcol';const col=cssv(v);c.style.setProperty('--pc',col);
+    const h=document.createElement('div');h.className='pgch';const h3=document.createElement('h3');h3.textContent=t;
+    const ct=document.createElement('span');ct.className='pgct';ct.textContent=its.length;h.append(h3,ct);c.appendChild(h);
+    its.forEach(pr=>{const [a,b]=pr,dl=delta(pr);
+      const ch=Object.keys(LBL).map(k=>[k,(b.scores[k]||0)-(a.scores[k]||0)]).filter(x=>x[1]!==0).sort((x,y)=>y[1]-x[1]);
+      const cd=document.createElement('button');cd.type='button';cd.className='pgcard';
+      const top=document.createElement('div');top.className='pgtop';
+      const ii=document.createElement('i');ii.style.background=pc(b.name);ii.textContent=ini(b.name);
+      const nm=document.createElement('span');nm.className='pgnm';const nb=document.createElement('b');nb.textContent=dn(b);const sc=document.createElement('small');sc.textContent=ds(b)||b.grade||'';nm.append(nb,sc);
+      const pill=document.createElement('span');pill.className='pgpill';pill.textContent=ar+' '+(dl>0?'+':'')+dl;
+      top.append(ii,nm,pill);cd.appendChild(top);
+      cd.append(bar('Design',scoreD(a),scoreD(b),col),bar('Engagement',scoreE(a),scoreE(b),col));
+      const chips=document.createElement('div');chips.className='pgchips';
+      if(!ch.length){const x=document.createElement('span');x.className='pgchip';x.textContent='Same on every indicator';chips.appendChild(x)}
+      ch.forEach(([k,v])=>{const x=document.createElement('span');x.className='pgchip '+(v>0?'up':'dn');x.textContent=(v>0?'+':'')+v+' '+LBL[k];chips.appendChild(x)});
+      cd.appendChild(chips);cd.addEventListener('click',()=>openEditor(b));c.appendChild(cd)});
+    if(!its.length){const e=document.createElement('p');e.className='note';e.textContent='None';c.appendChild(e)}
+    cols.appendChild(c)});
+  box.appendChild(cols);
+  const lg=document.createElement('p');lg.className='note';lg.textContent='Bars show each total out of 12: the pale bar is the first semester, the coloured bar the second. Tags list every indicator that changed.';box.appendChild(lg);
+}
 function renderChart(list){
-  const W=640,H=540,L=78,T=16,R=16,B=64,pw=W-L-R,ph=H-T-B;
+  {const ok=selYear===2025;document.querySelectorAll('.vt button[data-v="progress"],.vt button[data-v="reliability"]').forEach(b=>b.hidden=!ok);if(!ok&&(view==='progress'||view==='reliability'))view='map';}
+  $('counts').hidden=view==='progress'||view==='reliability';$('krBox').hidden=view!=='reliability';$('chart').hidden=view==='reliability';$('mxNote').hidden=view==='reliability'||view==='progress';
+  {const ok=selYear===2025;document.querySelectorAll('.vt button[data-v="progress"],.vt button[data-v="reliability"]').forEach(x=>x.hidden=!ok);
+   if(!ok&&(view==='progress'||view==='reliability')){view='map';$('counts').hidden=false;$('krBox').hidden=true;$('chart').hidden=false;$('mxNote').hidden=false}}
+  document.querySelectorAll('.vt button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===view)));
+  if(view==='reliability')return;
+  if(view==='box'){renderBox(list);return}
+  if(view==='map'){renderMap(list);return}
+  if(view==='progress'){renderProgress();return}
+  const W=1000,H=600,L=90,T=16,R=150,B=70,pw=W-L-R,ph=H-T-B;
   const x=v=>L+(v-3.5)/9*pw, y=v=>T+(12.5-v)/9*ph;
   const NS='http://www.w3.org/2000/svg';
   const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('role','img');
@@ -277,97 +606,117 @@ function renderChart(list){
   el('rect',{x:L,y:my,width:mx-L,height:T+ph-my,fill:css('--q4')});
   el('rect',{x:mx,y:my,width:L+pw-mx,height:T+ph-my,fill:css('--q3')});
   for(let v=4;v<=12;v+=2){
-    el('text',{x:x(v),y:T+ph+22,'text-anchor':'middle','font-size':14,fill:css('--muted'),'font-family':'Times New Roman, Times, serif'},v);
-    el('text',{x:L-10,y:y(v)+5,'text-anchor':'end','font-size':14,fill:css('--muted'),'font-family':'Times New Roman, Times, serif'},v);
+    el('text',{x:x(v),y:T+ph+22,'text-anchor':'middle','font-size':16,fill:css('--muted'),'font-family':'sans-serif'},v);
+    el('text',{x:L-10,y:y(v)+5,'text-anchor':'end','font-size':16,fill:css('--muted'),'font-family':'sans-serif'},v);
   }
   el('line',{x1:mx,y1:T,x2:mx,y2:T+ph,stroke:css('--surface'),'stroke-width':3});
   el('line',{x1:L,y1:my,x2:L+pw,y2:my,stroke:css('--surface'),'stroke-width':3});
   el('line',{x1:L,y1:T+ph,x2:L+pw,y2:T+ph,stroke:css('--ink'),'stroke-width':1.5});
   el('line',{x1:L,y1:T,x2:L,y2:T+ph,stroke:css('--ink'),'stroke-width':1.5});
-  el('text',{x:L+pw,y:H-10,'text-anchor':'end','font-size':19,'font-weight':700,fill:css('--ink'),'font-family':'Times New Roman, Times, serif'},'Lesson Design →');
-  el('text',{x:22,y:T+ph/2,'text-anchor':'middle','font-size':19,'font-weight':700,fill:css('--ink'),'font-family':'Times New Roman, Times, serif',transform:'rotate(-90 22 '+(T+ph/2)+')'},'Student Engagement →');
-  const qt=(xx,yy,anchor,q)=>el('text',{x:xx,y:yy,'text-anchor':anchor,'font-size':15,'font-weight':700,fill:css('--'+Q[q][1]+'ink'),'font-family':'Times New Roman, Times, serif'},Q[q][0]);
-  qt(L+10,T+26,'start',2);qt(mx+10,T+ph-(T+ph-my)-12,'start',1);qt(L+10,T+ph-12,'start',4);qt(L+pw-10,T+ph-12,'end',3);
-  // one dot per score point; size shows how many share it
+  el('text',{x:L+pw,y:H-10,'text-anchor':'end','font-size':22,'font-weight':700,fill:css('--ink'),'font-family':'sans-serif'},'Lesson Design →');
+  el('text',{x:22,y:T+ph/2,'text-anchor':'middle','font-size':22,'font-weight':700,fill:css('--ink'),'font-family':'sans-serif',transform:'rotate(-90 22 '+(T+ph/2)+')'},'Student Engagement →');
+  const qt=(xx,yy,anchor,q)=>el('text',{x:xx,y:yy,'text-anchor':anchor,'font-size':18,'font-weight':700,fill:css('--'+Q[q][1]+'ink'),'font-family':'sans-serif'},Q[q][0]);
+  qt(L+10,T+ph-(T+ph-my)-12,'start',2);qt(mx+10,T+ph-(T+ph-my)-12,'start',1);qt(L+10,T+ph-12,'start',4);qt(L+pw-10,T+ph-12,'end',3);
+  // one small dot per score point; every ETA code is listed beside it and is clickable
   const groups={};list.forEach(r=>{const k=scoreD(r)+','+scoreE(r);(groups[k]=groups[k]||[]).push(r)});
-  const pts=Object.values(groups).map(g=>({g,cx:x(scoreD(g[0])),cy:y(scoreE(g[0]))}));
+  const pts=Object.values(groups).map(g=>({g:g.slice().sort((a,b)=>fn(a).localeCompare(fn(b))),cx:x(scoreD(g[0])),cy:y(scoreE(g[0]))}));
   pts.sort((p1,p2)=>p1.cy-p2.cy||p1.cx-p2.cx);
-  const placed=[];
+  const FS=16,LH=18,CW=8,PER=1,rad=5.5;const placed=pts.map(p=>({x:p.cx-rad-3,y:p.cy-rad-3,w:2*rad+6,h:2*rad+6}));
   pts.forEach(({g,cx,cy})=>{
-    const r0=g[0],ink=css('--'+Q[quad(r0)][1]+'ink'),rad=g.length>1?Math.min(22,8+g.length*2):6;
-    const gEl=document.createElementNS(NS,'g');gEl.setAttribute('class','dot');gEl.setAttribute('tabindex','0');gEl.setAttribute('role','button');
-    const names=g.map(dn);
-    gEl.setAttribute('aria-label',names.join(', ')+': design '+scoreD(r0)+', engagement '+scoreE(r0));
-    const tt=document.createElementNS(NS,'title');tt.textContent=names.join(', ')+' (design '+scoreD(r0)+' / engagement '+scoreE(r0)+')';gEl.appendChild(tt);
-    const c=document.createElementNS(NS,'circle');c.setAttribute('cx',cx);c.setAttribute('cy',cy);c.setAttribute('r',rad);c.setAttribute('fill',ink);c.setAttribute('fill-opacity',g.length>1?0.85:1);gEl.appendChild(c);
-    if(g.length>1){const n=document.createElementNS(NS,'text');n.setAttribute('x',cx);n.setAttribute('y',cy+5);n.setAttribute('text-anchor','middle');n.setAttribute('font-size',14);n.setAttribute('font-weight',700);n.setAttribute('fill',css('--surface'));n.setAttribute('font-family','sans-serif');n.textContent=g.length;gEl.appendChild(n)}
-    const label=g.length===1?names[0]:(g.length<=2?names.join(', '):names[0]+' +'+(g.length-1)+' more');
-    const left=cx>L+pw-140;let ly=cy+4;
-    while(placed.some(p=>Math.abs(p.x-cx)<120&&Math.abs(p.y-ly)<16))ly+=16;placed.push({x:cx,y:ly});
-    const t=document.createElementNS(NS,'text');t.setAttribute('x',left?cx-rad-6:cx+rad+6);t.setAttribute('y',ly);t.setAttribute('font-size',13);t.setAttribute('font-weight',700);
-    if(left)t.setAttribute('text-anchor','end');t.setAttribute('fill',css('--ink'));t.setAttribute('font-family','sans-serif');t.textContent=label;gEl.appendChild(t);
-    gEl.style.cursor='pointer';
-    const act=()=>{if(g.length===1)openEditor(r0);else setStatus(g.length+' ETAs share this score: '+names.join(', ')+'. Use the roster to open one.');};
-    gEl.addEventListener('click',act);gEl.addEventListener('keydown',e=>{if(e.key==='Enter')act()});
-    svg.appendChild(gEl)});
+    const r0=g[0],ink=css('--'+Q[quad(r0)][1]+'ink');
+    const c=document.createElementNS(NS,'circle');c.setAttribute('cx',cx);c.setAttribute('cy',cy);c.setAttribute('r',rad);c.setAttribute('fill',ink);
+    const tt=document.createElementNS(NS,'title');tt.textContent=g.map(dn).join(', ')+' (design '+scoreD(r0)+' / engagement '+scoreE(r0)+')';c.appendChild(tt);svg.appendChild(c);
+    const rowsOf=[];for(let i=0;i<g.length;i+=PER)rowsOf.push(g.slice(i,i+PER));
+    const rowW=row=>row.reduce((w,r,i)=>w+fn(r).length*CW+(i?10:0),0);
+    const bw=Math.max(...rowsOf.map(rowW)),bh=rowsOf.length*LH;
+    const left=cx+rad+6+bw>W-4;
+    const bx=left?cx-rad-6-bw:cx+rad+6;let by=cy-bh/2+1;
+    const hit=yy=>placed.some(p=>bx<p.x+p.w&&bx+bw>p.x&&yy<p.y+p.h&&yy+bh>p.y);
+    let guard=0;while(hit(by)&&guard++<40)by+=LH;placed.push({x:bx,y:by,w:bw,h:bh});
+    if(by>cy+bh/2+2){const ln=document.createElementNS(NS,'line');ln.setAttribute('x1',cx);ln.setAttribute('y1',cy);ln.setAttribute('x2',left?bx+bw:bx);ln.setAttribute('y2',by+LH/2);ln.setAttribute('stroke',ink);ln.setAttribute('stroke-width',0.8);ln.setAttribute('opacity',0.6);svg.appendChild(ln)}
+    rowsOf.forEach((row,ri)=>{let xx=bx;row.forEach((r,i)=>{
+      const t=document.createElementNS(NS,'text');t.setAttribute('x',xx);t.setAttribute('y',by+ri*LH+LH-3);t.setAttribute('font-size',FS);t.setAttribute('font-weight',700);
+      t.setAttribute('fill',css('--ink'));t.setAttribute('font-family','sans-serif');t.setAttribute('class','dot');t.setAttribute('tabindex','0');t.setAttribute('role','button');
+      t.setAttribute('aria-label',fn(r)+': design '+scoreD(r)+', engagement '+scoreE(r));
+      t.textContent=fn(r)+(i<row.length-1?',':'');t.style.cursor='pointer';
+      t.addEventListener('click',()=>openEditor(r));t.addEventListener('keydown',e=>{if(e.key==='Enter')openEditor(r)});
+      svg.appendChild(t);xx+=fn(r).length*CW+10})});
+  });
   const box=$('chart');box.innerHTML='';box.appendChild(svg);
 }
 
 function liveTotal(){const s=readScores();$('liveTotal').textContent='Design '+sum(s,D)+'/12 · Engagement '+sum(s,E)+'/12';}
 function readScores(){const s={};[...D,...E].forEach(([k])=>{const c=document.querySelector(`input[name="${k}"]:checked`);s[k]=c?Number(c.value):0});return s}
-$('form').addEventListener('change',liveTotal);
+function renderMRub(){const tb=$('mRub');if(!tb)return;tb.innerHTML='';const sc=readScores();
+  const hr=document.createElement('tr');['Indicator','1 · Not met','2 · Partly met','3 · Met'].forEach(h=>{const th=document.createElement('th');th.textContent=h;hr.appendChild(th)});const th0=document.createElement('thead');th0.appendChild(hr);tb.appendChild(th0);
+  const bd=document.createElement('tbody');[['Lesson Design',D],['Student Engagement',E]].forEach(([g,list])=>{const gr=document.createElement('tr');gr.className='grp';const gc=document.createElement('td');gc.colSpan=4;gc.textContent=g;gr.appendChild(gc);bd.appendChild(gr);
+    list.forEach(([k,t])=>{const tr=document.createElement('tr');const c0=document.createElement('td');c0.className='ind0';c0.textContent=t+(sc[k]?' — '+sc[k]:'');tr.appendChild(c0);
+      RUB[k].slice().reverse().forEach((x,i)=>{const c=document.createElement('td');c.textContent=x;c.className=sc[k]===i+1?'on':'lvl';tr.appendChild(c)});bd.appendChild(tr)})});tb.appendChild(bd)}
+$('form').addEventListener('change',()=>{liveTotal();renderMRub()});
 
 let pending=null;
 function openEditor(r,pre){
   editing=r||null; pending=pre||null;
   $('aiBox').hidden=!pre;
   if(pre){const ul=$('aiReasons');ul.innerHTML='';[...D,...E].forEach(([k,t])=>{const why=pre.reasons&&pre.reasons[k];if(!why)return;const li=document.createElement('li');li.textContent=t+'：'+why;ul.appendChild(li)})}
-  $('formTitle').textContent=r?'Edit: '+dn(r):'Add observation';
-  $('f_name').value=r?r.name:'';$('f_term').value=r?r.term:(term!=='__all'&&term?term:'');
-  $('f_school').value=r?ds(r):'';$('f_name').disabled=!!(anon&&r);$('f_school').disabled=!!(anon&&r);if(anon&&r)$('f_name').value=dn(r);$('f_grade').value=r?r.grade||'':'';$('f_date').value=r?r.date||'':'';
+  $('formTitle').textContent=r?dn(r)+' · '+shortTerm(r.term):'Observation';
+  $('f_name').value=r?r.name:'';{const p=r?parseTerm(r.term):(selYear!=='__all'?{y:selYear,s:selSem==='both'?1:selSem}:null);$('f_year').value=p?yearLabel(p.y):'';$('f_sem').value=p?String(p.s):'1';}
+  $('f_school').value=r?ds(r):'';$('f_name').disabled=false;$('f_school').disabled=!!(anon&&r);if(anon&&r)$('f_name').value=dn(r);$('f_grade').value=r?r.grade||'':'';$('f_date').value=r?r.date||'':'';
   $('f_note').value=r?r.note||'':'';
   [...D,...E].forEach(([k])=>{const v=r&&r.scores?r.scores[k]:0;document.querySelectorAll(`input[name="${k}"]`).forEach(i=>i.checked=Number(i.value)===v)});
   if(pre){
-    if(pre.name)$('f_name').value=pre.name; if(pre.term)$('f_term').value=pre.term;
+    if(pre.name)$('f_name').value=pre.name; if(pre.term){const p=parseTerm(pre.term);if(p){$('f_year').value=yearLabel(p.y);$('f_sem').value=String(p.s)}}
     if(pre.school)$('f_school').value=pre.school; if(pre.grade)$('f_grade').value=pre.grade;
     if(pre.date)$('f_date').value=pre.date; if(pre.note)$('f_note').value=pre.note;
     [...D,...E].forEach(([k])=>{const v=Number(pre.scores&&pre.scores[k]);document.querySelectorAll(`input[name="${k}"]`).forEach(i=>i.checked=Number(i.value)===v)});
     $('formTitle').textContent=(r?'Update: ':'Import: ')+(pre.name||'New record');
   }
+  renderFb(r);renderMRub();
   $('delBtn').hidden=!r;$('delConfirm').hidden=true;$('formErr').hidden=true;
-  liveTotal();
-  $('formTitle').textContent=r?dn(r)+' · '+(r.term||''):'Observation';
-  $('form').querySelectorAll('input,textarea').forEach(i=>i.disabled=true);
-  $('saveBtn').hidden=true;$('delBtn').hidden=true;$('delConfirm').hidden=true;$('aiBox').hidden=true;
-  $('f_note').parentElement.hidden=true;$('cancelBtn').textContent='Close';
-  $('overlay').hidden=false;$('cancelBtn').focus();
+  liveTotal();$('delBtn').hidden=true;$('overlay').hidden=false;$('cancelBtn').focus();
+}
+function renderFb(r){
+  const fb=r&&r.fb, box=$('fbBox');
+  const others=r?rows.filter(x=>x.name===r.name&&x.id!==r.id).sort((a,b)=>termKey(a.term)-termKey(b.term)):[];
+  box.hidden=!(fb||others.length);
+  const fill=(id,list)=>{const ul=$(id);ul.innerHTML='';(list||[]).forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.appendChild(li)})};
+  const cols=box.querySelector('.fbcols');cols.hidden=!fb;
+  if(fb){fill('fbS',fb.s);fill('fbG',fb.g)}
+  else if(r&&r.note){fill('fbS',[]);fill('fbG',[r.note]);cols.hidden=false}
+  {let rl=$('raterLine');if(!rl){rl=document.createElement('p');rl.id='raterLine';rl.className='note';box.prepend(rl)}rl.textContent=r&&r.rater?r.rater+'.':'';rl.hidden=!(r&&r.rater)}
+  $('histBox').hidden=!others.length;const h=$('hist');h.innerHTML='';
+  others.forEach(x=>{const li=document.createElement('li');const pl=document.createElement('span');pl.className='pill '+Q[quad(x)][1];pl.textContent=Q[quad(x)][0].slice(0,1);
+    li.append(pl,document.createTextNode(shortTerm(x.term)+' — design '+scoreD(x)+', engagement '+scoreE(x)+(x.note?': '+x.note:'')));h.appendChild(li)});
 }
 function close(){$('overlay').hidden=true;editing=null}
 $('cancelBtn').addEventListener('click',close);
 $('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('overlay').hidden)close()});
 $('addBtn').addEventListener('click',()=>openEditor(null));
-$('term').addEventListener('change',e=>{term=e.target.value;render()});
+$('year').addEventListener('change',e=>{selYear=e.target.value==='__all'?'__all':Number(e.target.value);selSem=null;renderTerms();render()});
+$('semTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;selSem=b.dataset.sem==='both'?'both':Number(b.dataset.sem);renderSemTabs();render()});
 function err(m){$('formErr').textContent=m;$('formErr').hidden=false}
 
 $('form').addEventListener('submit',async e=>{
   e.preventDefault();return;
-  const masked=anon&&editing;const name=masked?editing.name:$('f_name').value.trim(),t=$('f_term').value.trim();
-  if(!name||!t)return err('Please enter the ETA name and semester.');
+  const masked=false;const name=masked?editing.name:$('f_name').value.trim();
+  const ym=$('f_year').value.trim().match(/^(\d{4})(?:\s*[-–\/]\s*(\d{2}|\d{4}))?$/);
+  if(!name||!ym)return err('Please enter the ETA name and an academic year such as 2026–2027.');
+  const t=termLabel({y:Number(ym[1]),s:Number($('f_sem').value)});
   const scores=readScores();
   if(Object.values(scores).some(v=>!v))return err('Choose a score for all 8 indicators.');
   const dup=rows.find(r=>r.name===name&&r.term===t&&(!editing||r.id!==editing.id));
   if(dup)return err('This ETA already has a record for '+t+'. Edit that one instead.');
   const body={name,term:t,school:masked?(editing.school||''):$('f_school').value.trim(),grade:$('f_grade').value.trim(),date:$('f_date').value,note:$('f_note').value.trim(),scores,updatedAt:new Date().toISOString()};
   const src=pending||editing||{};
-  if(src.advisor)body.advisor=src.advisor;if(editing&&editing.let)body.let=editing.let;
+  if(src.advisor)body.advisor=src.advisor;if(editing&&editing.fb)body.fb=editing.fb;if(editing&&editing.rater)body.rater=editing.rater;if(editing&&editing.let)body.let=editing.let;
   if(src.advisorText)body.advisorText=src.advisorText;
   if(pending&&pending.reasons)body.reasons=pending.reasons; else if(editing&&editing.reasons)body.reasons=editing.reasons;
   $('saveBtn').disabled=true;
   try{
     if(editing){const i=rows.findIndex(r=>r.id===editing.id);rows[i]=Object.assign({id:editing.id},body)}
     else rows.push(Object.assign({id:'r'+Date.now().toString(36)},body));
-    persist();term=t;close();renderTerms();render();setStatus('Saved '+(anon?(codeMap()[name]||'record'):name)+' (stored in this browser only).');
+    persist();{const p=parseTerm(t);selYear=p.y;selSem=p.s;}close();renderTerms();render();setStatus('Saved '+(anon?(codeMap()[name]||'record'):name)+' (stored in this browser only).');
   }catch(x){err(x&&x.code==='quota_exceeded'?'Storage is full; delete older records first.':'Could not save. Please try again.')}
   finally{$('saveBtn').disabled=false}
 });
@@ -390,7 +739,7 @@ function renderCompare(){
   const ts=terms().slice().reverse();const tb=$('cmpTable');tb.innerHTML='';
   const by=t=>rows.filter(r=>r.term===t);
   const th=document.createElement('thead');const hr=document.createElement('tr');
-  ['Indicator',...ts.map(t=>t+' (n='+by(t).length+')')].forEach(h=>{const c=document.createElement('th');c.textContent=h;hr.appendChild(c)});th.appendChild(hr);tb.appendChild(th);
+  ['Indicator',...ts.map(t=>shortTerm(t)+' (n='+by(t).length+')')].forEach(h=>{const c=document.createElement('th');c.textContent=h;hr.appendChild(c)});th.appendChild(hr);tb.appendChild(th);
   const body=document.createElement('tbody');
   const mins=ts.map(t=>Math.min(...[...D,...E].map(([k])=>avg(by(t).map(r=>Number(r.scores[k]))))));
   [...D,...E].forEach(([k,lab])=>{const tr=document.createElement('tr');const c0=document.createElement('td');c0.textContent=(k[0]==='d'?'Design | ':'Engagement | ')+lab;tr.appendChild(c0);
@@ -406,19 +755,20 @@ function renderCompare(){
     const up=diffs.filter(d=>d>0).length,eq=diffs.filter(d=>d===0).length,dn_=diffs.filter(d=>d<0).length,m=avg(diffs);
     const ceil=shared.filter(r=>scoreD(r)+scoreE(r)===24&&diffs[shared.indexOf(r)]===0).length;
     const box=document.createElement('div');box.className='pair';
-    const h=document.createElement('b');h.textContent='Same ETAs, '+a+' → '+b+' (n='+shared.length+')';
+    const h=document.createElement('b');h.textContent='Same ETAs, '+shortTerm(a)+' → '+shortTerm(b)+' (n='+shared.length+')';
     const big=document.createElement('div');big.className='big '+(m>0?'up':m<0?'down':'');big.textContent=(m>0?'+':'')+m.toFixed(2);
     const s1=document.createElement('small');s1.textContent='Average change in total score (out of 24)';
     const s2=document.createElement('div');s2.className='note';s2.textContent=up+' improved · '+eq+' unchanged · '+dn_+' declined'+(ceil?' ('+ceil+' of the unchanged scored full marks both semesters)':'');
     box.append(h,big,s1,s2);pw.appendChild(box)}
 }
-$('anon').checked=false;
+$('anon').checked=anon;
+$('krCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('krPre').textContent);$('krMsg').textContent='Copied.'}catch(e){$('krMsg').textContent='Select the code and copy it manually.'}});
 $('anon').addEventListener('change',e=>{anon=e.target.checked;try{localStorage.setItem(AKEY,anon?'1':'0')}catch(x){}render()});
 
 
 renderTerms();render();
-setStatus(rows.length+' observations across '+terms().length+' semesters.');
-$('resetBtn').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}rows=load();term='';renderTerms();render();setStatus('Reset to the original '+rows.length+' records.')});
+setStatus(rows.length+' observations across '+terms().length+' semesters in '+years().length+' academic years.');
+$('resetBtn').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}rows=load();rows.forEach(r=>{const p=parseTerm(r.term);if(p)r.term=termLabel(p)});selYear=null;selSem=null;renderTerms();render();setStatus('Reset to the original '+rows.length+' records.')});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',render);
 })();
 </script>
