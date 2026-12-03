@@ -158,6 +158,13 @@ blockquote{margin:0;padding-left:14px;border-left:1px solid var(--rule);font-sty
 .panel.contact{min-height:60vh}
 @media (max-width:900px){.contact .row{grid-template-columns:minmax(0,1fr);gap:32px}}
 footer{background:var(--bg)}
+
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
+.textlink{font:inherit;font-size:16px;background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.textlink:hover{color:var(--teal)}
+.media .shot{display:block;width:100%;max-width:635px;border-radius:10px;transition:transform .2s}
+.media .shot:hover{transform:translateY(-3px)}
+@media (prefers-reduced-motion:reduce){.media .shot{transition:none}.media .shot:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -204,9 +211,9 @@ footer{background:var(--bg)}
         <p class="kicker">Program Analytics · 2025–2027</p>
         <h2>Classroom Observation Analytics</h2>
         <p>Designed an 8-indicator rubric and scored 60 observed lessons across three semesters, then checked my coding with a blind re-score (weighted kappa 0.78). Of 20 ETAs observed twice in 2025–26, 13 improved, with the biggest gains in student engagement.</p>
-        <button class="btn" type="button" data-open="m-observation">See Case Study</button>
+        <div class="actions"><a class="btn" href="dashboard/" target="_blank" rel="noopener">Open Dashboard ↗</a><button class="textlink" type="button" data-open="m-observation">Read case study</button></div>
       </div>
-      <div class="media"><img src="assets/dashboard.jpg?v=1202" alt="Dashboard with a teaching performance matrix and ETA roster" width="1400" height="933"></div>
+      <div class="media"><a class="shot" href="dashboard/" target="_blank" rel="noopener" aria-label="Open the dashboard"><img src="assets/dashboard.jpg?v=1202b" alt="Dashboard with a teaching performance matrix and ETA roster" width="1400" height="933"></a></div>
     </div>
   </section>
 
@@ -401,7 +408,7 @@ footer{background:var(--bg)}
               <li>Designed a rubric with two axes, lesson design and student engagement, each built from 4 indicators, and wrote a descriptor for every level of every indicator.</li>
               <li>Scored each observed lesson from 1 to 3 per indicator, using consultants' observation reports as reference.</li>
               <li>Checked coding reliability: re-scored 10 randomly drawn lessons blind and calculated agreement in Python (pandas, scikit-learn). A pilot check reached only 0.34, so I wrote the level descriptors and re-ran it, reaching 0.78 (substantial agreement).</li>
-              <li>Built an interactive dashboard that places each ETA on a performance matrix and compares semesters.</li>
+              <li>Built an interactive dashboard that places each ETA on a performance matrix, compares semesters, and tracks the ETAs who received coordinator follow-up.</li>
             </ol>
           </div>
           <div>
@@ -410,8 +417,9 @@ footer{background:var(--bg)}
               <li>Among the 20 ETAs observed in both semesters of 2025–26, the average total rose by 1.4 points out of 24, almost all of it in student engagement (+1.25 out of 12, vs +0.15 for lesson design).</li>
               <li>Clear instructions rose the most (1.90 → 2.40 out of 3), and student talk time went from 1.75 to 2.20.</li>
               <li>Assessment was among the two weakest indicators in every semester (1.90, 2.15 and 2.30 out of 3).</li>
+              <li>After the first-semester observations, I gave individual follow-up to 10 ETAs. In the second semester, 8 of them improved, by 2.0 points on average out of 24, compared with 0.8 for the other 10.</li>
             </ul>
-            <p class="note">Small sample, scored from qualitative observation records. The kappa check is intra-rater (the same coder scored twice), so I report these as trends, not statistically significant effects.</p>
+            <p class="note">Small sample, scored from qualitative observation records. The kappa check is intra-rater (the same coder scored twice), so I report these as trends, not statistically significant effects. The follow-up group also started lower (16.7 vs 19.8), so part of its gain may reflect more room to improve, not the follow-up alone.</p>
           </div>
         </div>
         <a class="btn" href="dashboard/" target="_blank" rel="noopener">Open the dashboard ↗</a>
